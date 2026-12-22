@@ -87,4 +87,6 @@ It does not replace Mini-Kuzai, inherit its training authorization or automatica
 - [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) - local AI conversation interface.
 - [KUZAI.ORG](https://kuzai.org) - public project ecosystem.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
