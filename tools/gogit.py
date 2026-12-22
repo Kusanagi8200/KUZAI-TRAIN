@@ -19,8 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
 STEP = "KUZAI-TRAIN-01A-GOGIT-BOOTSTRAP-001"
+STEP_B = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION-001"
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 NEXT = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION"
+NEXT_B = "KUZAI-TRAIN-01C-READONLY-INVENTORY"
+FHC2_ROOT = Path("/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN")
+B_CHECKS = ("HOST_PASS", "ROOT_PASS", "CHECKOUT_PATH_PASS", "REMOTE_SYNC_PRECHECK",
+            "WORKTREE_CLEAN_PRECHECK", "PREVIOUS_GOGIT_PASS", "GIT_IDENTITY_PASS")
 INPUTS = ("tools/gogit.py", "tests/test_gogit.py")
 REMOTES = {
     "https://github.com/Kusanagi8200/KUZAI-TRAIN.git",
@@ -33,9 +38,13 @@ HEX64 = re.compile(r"[0-9a-f]{64}")
 STEP_NAME = re.compile(r"KUZAI-TRAIN-[0-9A-Z-]{1,90}")
 
 
+class GogitError(RuntimeError):
+    pass
+
+
 def require(condition, code):
     if not condition:
-        raise RuntimeError(code)
+        raise GogitError(code)
 
 
 def sha256(data):
@@ -92,28 +101,38 @@ def input_hashes(root):
     return hashes
 
 
-def build_report(source, hashes, tests_run, tests_failed, execution_scope):
+def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=STEP, checks=None):
     require(isinstance(source, str) and HEX40.fullmatch(source), "INVALID_SOURCE_COMMIT")
     require(set(hashes) == set(INPUTS) and all(isinstance(v, str) and HEX64.fullmatch(v)
             for v in hashes.values()), "INVALID_INPUT_HASHES")
     require(type(tests_run) is int and type(tests_failed) is int and
             1 <= tests_run <= 1000 and 0 <= tests_failed <= tests_run, "INVALID_TEST_COUNTS")
-    require(execution_scope in ("ISOLATED_DEVELOPMENT", "LOCAL_REPOSITORY"), "INVALID_SCOPE")
+    require(step in (STEP, STEP_B), "INVALID_STEP")
+    if step == STEP:
+        require(execution_scope in ("ISOLATED_DEVELOPMENT", "LOCAL_REPOSITORY") and checks is None,
+                "INVALID_SCOPE")
+    else:
+        require(execution_scope == "FHC2_LOCAL_INITIALIZATION", "INVALID_SCOPE")
+        require(isinstance(checks, dict) and set(checks) == set(B_CHECKS) and
+                all(type(v) is int and v == 1 for v in checks.values()), "INVALID_INITIALIZATION_CHECKS")
     passed = tests_failed == 0
+    metrics = {"SELFTEST_RUN": tests_run, "SELFTEST_FAIL": tests_failed,
+               "SELFTEST_PASS": int(passed), "TRAINING_AUTHORIZED": 0,
+               "TRAINING_STARTED": 0, "BLIND_ACCESS": 0,
+               "MODEL_DOWNLOAD_STARTED": 0, "SERVICE_RESTARTED": 0}
+    if step == STEP_B:
+        metrics.update(checks)
     return {
         "schema_version": 1,
         "project": "KUZAI-TRAIN",
-        "step_id": STEP,
+        "step_id": step,
         "step_status": "PASS" if passed else "FAIL",
-        "next_action": NEXT if passed else "REVIEW_GOGIT_SELFTEST_FAILURE",
+        "next_action": (NEXT if step == STEP else NEXT_B) if passed else "REVIEW_GOGIT_SELFTEST_FAILURE",
         "source_commit": source,
         "producer_sha256": hashes[INPUTS[0]],
         "input_sha256": hashes,
         "execution_scope": execution_scope,
-        "metrics": {"SELFTEST_RUN": tests_run, "SELFTEST_FAIL": tests_failed,
-                    "SELFTEST_PASS": int(passed), "TRAINING_AUTHORIZED": 0,
-                    "TRAINING_STARTED": 0, "BLIND_ACCESS": 0,
-                    "MODEL_DOWNLOAD_STARTED": 0, "SERVICE_RESTARTED": 0},
+        "metrics": metrics,
     }
 
 
@@ -184,16 +203,23 @@ def backup_latest(latest, history, backup_root):
     return folder
 
 
-def store_report(root, report, backup_root):
+def validate_report(report):
+    step = report["step_id"]
+    checks = {name: report["metrics"].get(name) for name in B_CHECKS} if step == STEP_B else None
     require(report == build_report(report["source_commit"], report["input_sha256"],
             report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"],
-            report["execution_scope"]), "REPORT_NOT_ALLOWLISTED")
+            report["execution_scope"], step, checks), "REPORT_NOT_ALLOWLISTED")
+
+
+def store_report(root, report, backup_root):
+    validate_report(report)
     require(report["step_status"] == "PASS", "FAILED_REPORT_NOT_PUBLISHABLE")
     reports = root / "reports" / "assistant-results"
     history = reports / "history"
     ensure_path(history)
     history.mkdir(parents=True, exist_ok=True)
-    paths = (history / (STEP + ".json"), history / (STEP + ".txt"),
+    step = report["step_id"]
+    paths = (history / (step + ".json"), history / (step + ".txt"),
              reports / "latest.json", reports / "latest.txt")
     for path in paths:
         ensure_path(path)
@@ -219,16 +245,57 @@ def selftest(root):
     return hashes, result.testsRun, len(result.failures) + len(result.errors)
 
 
-def run_check(root):
-    source = clean_repo(root)
-    hashes, count, failed = selftest(root)
-    require(clean_repo(root) == source, "SOURCE_CHANGED")
-    return build_report(source, hashes, count, failed, "LOCAL_REPOSITORY")
-
-
-def publish(root):
+def require_fhc2():
     require(os.geteuid() == 0, "ROOT_REQUIRED_FOR_PUBLICATION")
     require(socket.gethostname().split(".", 1)[0] == "fhc2", "WRONG_PUBLICATION_HOST")
+
+
+def previous_step(root):
+    reports = root / "reports" / "assistant-results"
+    history = reports / "history"
+    raw = read_safe(history / (STEP + ".json"))
+    txt = read_safe(history / (STEP + ".txt"))
+    prior = json.loads(raw)
+    validate_report(prior)
+    require(prior["step_id"] == STEP and prior["step_status"] == "PASS" and
+            prior["next_action"] == NEXT and serialize(prior) == raw and render(prior) == txt,
+            "PREVIOUS_STEP_NOT_ACCEPTED")
+    require(read_safe(reports / "latest.json") == raw and read_safe(reports / "latest.txt") == txt,
+            "PREVIOUS_STEP_NOT_LATEST")
+    return prior
+
+
+def initialization_preflight(root):
+    require_fhc2()
+    ensure_path(root)
+    require(root == FHC2_ROOT, "WRONG_CHECKOUT_PATH")
+    source = synchronized(root)
+    git(root, "var", "GIT_AUTHOR_IDENT")
+    git(root, "var", "GIT_COMMITTER_IDENT")
+    prior = previous_step(root)
+    git(root, "merge-base", "--is-ancestor", prior["source_commit"], source)
+    return source, dict.fromkeys(B_CHECKS, 1)
+
+
+def run_check(root, step=STEP):
+    require(step in (STEP, STEP_B), "INVALID_STEP")
+    if step == STEP_B:
+        source, checks = initialization_preflight(root)
+    else:
+        source, checks = clean_repo(root), None
+    hashes, count, failed = selftest(root)
+    after = synchronized(root) if step == STEP_B else clean_repo(root)
+    require(after == source, "SOURCE_CHANGED")
+    scope = "FHC2_LOCAL_INITIALIZATION" if step == STEP_B else "LOCAL_REPOSITORY"
+    return build_report(source, hashes, count, failed, scope, step, checks)
+
+
+def publish(root, step=STEP):
+    require(step in (STEP, STEP_B), "INVALID_STEP")
+    require_fhc2()
+    if step == STEP_B:
+        ensure_path(root)
+        require(root == FHC2_ROOT, "WRONG_CHECKOUT_PATH")
     source = synchronized(root)
     git_dir = Path(git(root, "rev-parse", "--absolute-git-dir"))
     ensure_path(git_dir)
@@ -238,7 +305,7 @@ def publish(root):
     with lock.open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         require(synchronized(root) == source, "SOURCE_CHANGED")
-        report = run_check(root)
+        report = run_check(root, step)
         require(report["source_commit"] == source, "SOURCE_CHANGED")
         require(synchronized(root) == source, "SOURCE_CHANGED")
         paths = store_report(root, report, BACKUPS)
@@ -248,7 +315,7 @@ def publish(root):
         git(root, "diff", "--cached", "--check")
         require(not git(root, "diff", "--name-only") and
                 not git(root, "ls-files", "--others", "--exclude-standard"), "UNEXPECTED_LOCAL_CHANGES")
-        git(root, "commit", "-m", "gogit: " + STEP)
+        git(root, "commit", "-m", "gogit: " + step)
         committed = clean_repo(root)
         require(git(root, "rev-parse", "HEAD^") == source, "UNEXPECTED_COMMIT_PARENT")
         require(git(root, "ls-remote", "--exit-code", "origin", "refs/heads/main")
@@ -260,24 +327,26 @@ def publish(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--step", choices=[STEP], required=True)
+    parser.add_argument("--step", choices=[STEP, STEP_B], required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="read-only technical self-test")
     mode.add_argument("--publish", action="store_true", help="explicitly authorized Git publication")
     args = parser.parse_args()
     try:
         if args.publish:
-            report, commit = publish(ROOT)
+            report, commit = publish(ROOT, args.step)
             print(render(report).decode(), end="")
-            print("PUBLICATION_STATUS=PASS\nREMOTE_SYNC=PASS\nWORKTREE=CLEAN\nCOMMIT=" + commit)
+            print("BACKUP_INTEGRITY=PASS\nPUBLICATION_STATUS=PASS\nREMOTE_SYNC=PASS\nWORKTREE=CLEAN\nCOMMIT=" + commit)
         else:
-            report = run_check(ROOT)
+            report = run_check(ROOT, args.step)
             print(render(report).decode(), end="")
         return 0 if report["step_status"] == "PASS" else 1
-    except Exception:
+    except Exception as error:
         # Never publish raw exception strings, credentials, command output or paths.
         print(MARKER)
-        print("STEP_ID=" + STEP + "\nSTEP_STATUS=FAIL\nNEXT_ACTION=REVIEW_LOCAL_FAILURE")
+        code = str(error) if isinstance(error, GogitError) else "UNEXPECTED_FAILURE"
+        print("STEP_ID=" + args.step + "\nSTEP_STATUS=FAIL\nERROR_CODE=" + code +
+              "\nNEXT_ACTION=REVIEW_LOCAL_FAILURE")
         return 1
 
 

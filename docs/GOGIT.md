@@ -29,6 +29,16 @@ The explicit `--publish` mode is reserved for an authorized first publication fr
 
 #### **`LIMITS`**
 
-STEP 01A qualifies the report schema and fixture-tested controls in an isolated development environment. The FHC2 checkout, live Git publication path, hardware, Python runtime qualification and GitHub Actions workflow are distinct later steps. No training has been authorized by this bootstrap.
+STEP 01A qualifies the report schema and fixture-tested controls in an isolated development environment. STEP 01B adds a bounded FHC2 initialization audit. Hardware, runtime and GitHub Actions qualification are distinct later steps. No training has been authorized by this bootstrap.
+
+#### **`STEP 01B / FHC2 INITIALIZATION`**
+
+From a clean, synchronized `main` checkout at `/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN`, on FHC2 as root, after explicit STEP 01B authorization:
+
+```bash
+python3 -B tools/gogit.py --step KUZAI-TRAIN-01B-LOCAL-INITIALIZATION-001 --publish
+```
+
+The audit verifies the host, root user, exact checkout path, repository identity and synchronization, accepted STEP 01A report and committed test source. It runs only the bounded fixture tests (including a temporary local bare-Git publication simulation), backs up the previous latest pair and publishes the immutable STEP 01B report. Failure stops the transaction; do not overwrite or retry blindly. No training, GPU workload, model download, service restart or BLIND access is part of this step. The successful report authorizes no further execution.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

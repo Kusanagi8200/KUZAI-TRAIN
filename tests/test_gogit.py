@@ -117,8 +117,9 @@ class GogitTests(unittest.TestCase):
             root = Path(tmp).resolve()
             def git(*args):
                 subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
-            git("init", "-b", "main")
+            git("init", "--template=", "-b", "main")
             git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null",
                 "commit", "--allow-empty", "-m", "fixture")
             self.assertRegex(g.clean_repo(root), r"^[0-9a-f]{40}$")
             git("remote", "add", "origin", str(root / "not-a-real-remote"))
@@ -139,6 +140,84 @@ class GogitTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "WRONG_PUBLICATION_HOST"):
                 g.publish(Path("/unused"))
             sync.assert_not_called()
+
+    def report_b(self, source="c" * 40, checks=None):
+        return g.build_report(source, {name: "b" * 64 for name in g.INPUTS}, 12, 0,
+                              "FHC2_LOCAL_INITIALIZATION", g.STEP_B,
+                              dict.fromkeys(g.B_CHECKS, 1) if checks is None else checks)
+
+    def test_initialization_report_strict_check_schema(self):
+        report = self.report_b()
+        self.assertEqual(report["next_action"], g.NEXT_B)
+        self.assertEqual(report["step_id"], g.STEP_B)
+        g.validate_report(report)
+        for invalid in ({}, dict.fromkeys(g.B_CHECKS, 0), dict.fromkeys(g.B_CHECKS, True)):
+            with self.assertRaisesRegex(RuntimeError, "INVALID_INITIALIZATION_CHECKS"):
+                self.report_b(checks=invalid)
+
+    def test_initialization_preserves_previous_report_and_backup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            backups = root / "backups"
+            a, b = self.report(), self.report_b()
+            a_paths = g.store_report(root, a, backups)
+            self.assertEqual(g.previous_step(root), a)
+            b_paths = g.store_report(root, b, backups)
+            self.assertEqual(len(a_paths), len(b_paths))
+            reports = root / "reports/assistant-results"
+            self.assertEqual((reports / "history" / (g.STEP + ".json")).read_bytes(), g.serialize(a))
+            self.assertEqual((reports / "history" / (g.STEP_B + ".json")).read_bytes(), g.serialize(b))
+            self.assertEqual((reports / "latest.json").read_bytes(), g.serialize(b))
+            snapshots = list(backups.iterdir())
+            self.assertEqual(len(snapshots), 1)
+            self.assertEqual((snapshots[0] / "latest.json").read_bytes(), g.serialize(a))
+            with self.assertRaisesRegex(RuntimeError, "PREVIOUS_STEP_NOT_LATEST"):
+                g.previous_step(root)
+
+    def test_initialization_rejects_wrong_checkout_before_network(self):
+        with patch.object(g, "require_fhc2"), patch.object(g, "synchronized") as sync:
+            with self.assertRaisesRegex(RuntimeError, "WRONG_CHECKOUT_PATH"):
+                g.initialization_preflight(Path("/unused"))
+            sync.assert_not_called()
+
+    def test_isolated_publication_transaction_to_local_bare_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp).resolve()
+            root, remote, backups = parent / "work", parent / "remote.git", parent / "backups"
+            root.mkdir()
+            def git(cwd, *args):
+                return subprocess.check_output(["git", *args], cwd=cwd, stderr=subprocess.PIPE,
+                                               text=True).strip()
+            git(parent, "init", "--template=", "--bare", "-b", "main", str(remote))
+            git(root, "init", "--template=", "-b", "main")
+            git(root, "config", "user.name", "Fixture")
+            git(root, "config", "user.email", "fixture@example.invalid")
+            git(root, "config", "commit.gpgsign", "false")
+            git(root, "config", "core.hooksPath", "/dev/null")
+            git(root, "remote", "add", "origin", str(remote))
+            git(root, "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-m", "source")
+            source_a = git(root, "rev-parse", "HEAD")
+            a = g.build_report(source_a, {name: "b" * 64 for name in g.INPUTS}, 12, 0,
+                               "ISOLATED_DEVELOPMENT")
+            g.store_report(root, a, backups)
+            git(root, "add", "reports")
+            git(root, "commit", "-m", "previous report")
+            git(root, "push", "origin", "main")
+            source_b = git(root, "rev-parse", "HEAD")
+            b = self.report_b(source_b)
+            with patch.object(g, "require_fhc2"), patch.object(g, "FHC2_ROOT", root), \
+                 patch.object(g, "REMOTES", {str(remote)}), patch.object(g, "BACKUPS", backups), \
+                 patch.object(g, "run_check", return_value=b):
+                verified, checks = g.initialization_preflight(root)
+                self.assertEqual(verified, source_b)
+                self.assertEqual(checks, dict.fromkeys(g.B_CHECKS, 1))
+                report, published = g.publish(root, g.STEP_B)
+            self.assertEqual(report, b)
+            self.assertEqual(git(remote, "rev-parse", "refs/heads/main"), published)
+            self.assertEqual(git(root, "status", "--porcelain"), "")
+            history = root / "reports/assistant-results/history"
+            self.assertEqual((history / (g.STEP + ".json")).read_bytes(), g.serialize(a))
+            self.assertEqual((history / (g.STEP_B + ".json")).read_bytes(), g.serialize(b))
 
 
 if __name__ == "__main__":

@@ -68,7 +68,7 @@ It does not replace Mini-Kuzai, inherit its training authorization or automatica
 
 #### **`GOGIT TECHNICAL REPORTING`**
 
-[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; FHC2 deployment and live publication qualification remain separate steps. No training has started.
+[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; The STEP 01B initialization audit is prepared; actual FHC2 validation remains pending until its GOGIT report is published. No training has started.
 
 #### **`EXECUTION AND SAFETY POLICY`**
 
@@ -82,9 +82,9 @@ It does not replace Mini-Kuzai, inherit its training authorization or automatica
 
 #### **`RELATED PROJECTS`**
 
-- [Mini-Kuzai](https://github.com/Kusanagi8200/Mini-Kuzai) — experimental LLM research from scratch.
-- [KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS) — local agent orchestration and monitoring.
-- [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) — local AI conversation interface.
-- [KUZAI.ORG](https://kuzai.org) — public project ecosystem.
+- [Mini-Kuzai](https://github.com/Kusanagi8200/Mini-Kuzai) - experimental LLM research from scratch.
+- [KUZAI-AGENTS](https://github.com/Kusanagi8200/KUZAI-AGENTS) - local agent orchestration and monitoring.
+- [KUZAI-CHAT](https://github.com/Kusanagi8200/KUZAI-CHAT) - local AI conversation interface.
+- [KUZAI.ORG](https://kuzai.org) - public project ecosystem.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
