@@ -78,4 +78,8 @@ python3 -B tools/gogit.py --step KUZAI-TRAIN-01F-FINAL-AUDIT-001 --publish
 
 The final audit checks the five historical reports (01A-01E), exact source-commit bytes and SHA-256 sums of their audit inputs, final hosted CI proof, documentation identity, independently qualified venv, and unchanged GPU identity and VRAM. It runs only the fixed technical fixtures and read-only identity queries on FHC2. A successful report closes the technical foundation, not a training protocol or scientific result. Any future model, data, training strategy, budget or execution needs a separate approved scope.
 
+#### **`STEP 02A / TRAINING STRATEGY STUDY`**
+
+The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --training-study` on a GitHub-hosted CPU runner. It verifies accepted STEP 01C and 01F evidence, including historical source hashes, and calculates deterministic memory estimates using the Python standard library. The fixed report includes estimated tensor memory, historical FHC2 capacity and availability, a proposed reserve, and explicit no-training guards. The study does not qualify CUDA or measure GPU memory usage. A successful CI log, source commit, job and canonical SHA-256 must be verified before publishing the immutable study report; no previous report is overwritten. Selection of a baseline is a separate decision.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
