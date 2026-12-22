@@ -1,5 +1,6 @@
 """CPU-only GitHub Actions audit. Builds a public report; never writes or pushes."""
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -33,23 +34,28 @@ def environment(env, source, gpu_nodes_present, python_version):
             "CI_PACKAGE_INSTALL_STARTED": 0}
 
 
-def run(root):
+def run(root, step=g.STEP_E):
     g.require(g.git(root, "rev-parse", "--show-toplevel") == str(root), "WRONG_REPOSITORY")
     source = g.git(root, "rev-parse", "HEAD")
     g.require(not g.git(root, "status", "--porcelain"), "WORKTREE_NOT_CLEAN")
     data = environment(os.environ, source, bool(list(Path("/dev").glob("nvidia*"))) or
                        Path("/dev/kfd").exists(), tuple(sys.version_info[:3]))
-    previous = g.historical_step(root, g.STEP_D)
+    g.require(step in g.CI_STEPS, "INVALID_CI_STEP")
+    previous = g.historical_step(root, g.STEP_D if step == g.STEP_E else g.STEP_E)
     g.git(root, "merge-base", "--is-ancestor", previous["source_commit"], source)
-    hashes, count, failed = g.selftest(root, g.STEP_E)
+    hashes, count, failed = g.selftest(root, step)
     g.require(g.git(root, "rev-parse", "HEAD") == source and
               not g.git(root, "status", "--porcelain"), "SOURCE_CHANGED")
-    return g.build_ci_report(source, hashes, count, failed, data)
+    return g.build_ci_report(source, hashes, count, failed, data, step)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--final-proof", action="store_true")
+    args = parser.parse_args()
+    step = g.STEP_F_CI if args.final_proof else g.STEP_E
     try:
-        report = run(ROOT)
+        report = run(ROOT, step)
         print(g.render(report).decode(), end="")
         print("GOGIT_JSON=" + json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=True))
         print("GOGIT_SHA256=" + g.sha256(g.serialize(report)))
@@ -57,7 +63,7 @@ def main():
     except Exception as error:
         code = str(error) if isinstance(error, g.GogitError) else "UNEXPECTED_FAILURE"
         print(g.MARKER)
-        print("STEP_ID=" + g.STEP_E + "\nSTEP_STATUS=FAIL\nERROR_CODE=" + code)
+        print("STEP_ID=" + step + "\nSTEP_STATUS=FAIL\nERROR_CODE=" + code)
         return 1
 
 

@@ -26,13 +26,17 @@ STEP_B = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION-001"
 STEP_C = "KUZAI-TRAIN-01C-READONLY-INVENTORY-001"
 STEP_D = "KUZAI-TRAIN-01D-PYTHON-QUALIFICATION-001"
 STEP_E = "KUZAI-TRAIN-01E-CPU-CI-001"
-STEPS = (STEP, STEP_B, STEP_C, STEP_D)
+STEP_F = "KUZAI-TRAIN-01F-FINAL-AUDIT-001"
+STEP_F_CI = "KUZAI-TRAIN-01F-CPU-CI-PROOF-001"
+STEPS = (STEP, STEP_B, STEP_C, STEP_D, STEP_F)
+CI_STEPS = (STEP_E, STEP_F_CI)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 NEXT = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION"
 NEXT_B = "KUZAI-TRAIN-01C-READONLY-INVENTORY"
 NEXT_C = "KUZAI-TRAIN-01D-PYTHON-QUALIFICATION"
 NEXT_D = "KUZAI-TRAIN-01E-CPU-CI"
 NEXT_E = "KUZAI-TRAIN-01F-FINAL-AUDIT"
+NEXT_F = "REVIEW_TRAINING_STRATEGY_AND_RESOURCE_BUDGET"
 FHC2_ROOT = Path("/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN")
 B_CHECKS = ("HOST_PASS", "ROOT_PASS", "CHECKOUT_PATH_PASS", "REMOTE_SYNC_PRECHECK",
             "WORKTREE_CLEAN_PRECHECK", "PREVIOUS_GOGIT_PASS", "GIT_IDENTITY_PASS")
@@ -40,10 +44,14 @@ INPUTS = ("tools/gogit.py", "tests/test_gogit.py")
 C_INPUTS = INPUTS + ("tools/inventory.py", "tests/test_inventory.py")
 D_INPUTS = C_INPUTS + ("tools/python_env.py", "tests/test_python_env.py", ".gitignore")
 E_INPUTS = D_INPUTS + ("tools/gogit_ci.py", "tests/test_ci.py", ".github/workflows/cpu-ci.yml")
-STEP_INPUTS = {STEP: INPUTS, STEP_B: INPUTS, STEP_C: C_INPUTS, STEP_D: D_INPUTS, STEP_E: E_INPUTS}
+F_CI_INPUTS = E_INPUTS + ("tools/final_audit.py", "tests/test_final_audit.py", "README.md", "docs/GOGIT.md")
+F_INPUTS = F_CI_INPUTS + ("reports/ci/KUZAI-TRAIN-01F-CPU-CI-PROOF-001.json",
+                          "reports/ci/KUZAI-TRAIN-01F-CPU-CI-PROOF-001.receipt.json")
+STEP_INPUTS = {STEP: INPUTS, STEP_B: INPUTS, STEP_C: C_INPUTS, STEP_D: D_INPUTS, STEP_E: E_INPUTS,
+               STEP_F_CI: F_CI_INPUTS, STEP_F: F_INPUTS}
 SCOPES = {STEP: "LOCAL_REPOSITORY", STEP_B: "FHC2_LOCAL_INITIALIZATION",
-          STEP_C: "FHC2_READONLY_INVENTORY", STEP_D: "FHC2_PYTHON_QUALIFICATION"}
-NEXT_ACTIONS = {STEP: NEXT, STEP_B: NEXT_B, STEP_C: NEXT_C, STEP_D: NEXT_D}
+          STEP_C: "FHC2_READONLY_INVENTORY", STEP_D: "FHC2_PYTHON_QUALIFICATION", STEP_F: "FHC2_FOUNDATION_FINAL_AUDIT"}
+NEXT_ACTIONS = {STEP: NEXT, STEP_B: NEXT_B, STEP_C: NEXT_C, STEP_D: NEXT_D, STEP_E: NEXT_E, STEP_F: NEXT_F}
 CI_FLAGS = ("CI_GITHUB_HOSTED_PASS", "CI_LINUX_PASS", "CI_CPU_ONLY_PASS", "CI_REPOSITORY_PASS",
             "CI_SOURCE_MATCH_PASS", "CI_WORKTREE_CLEAN_PASS", "PREVIOUS_GOGIT_PASS")
 CI_FIELDS = CI_FLAGS + ("CI_RUN_ID", "CI_RUN_ATTEMPT", "CI_EVENT_CODE", "CI_PYTHON_MAJOR",
@@ -151,6 +159,10 @@ def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=
     elif step == STEP_D:
         metrics.update(python_probe.validate(inventory_data))
         metrics["PYTHON_QUALIFICATION_PASS"] = int(passed)
+    elif step == STEP_F:
+        from tools import final_audit
+        metrics.update(final_audit.validate(inventory_data))
+        metrics["FOUNDATION_PASS"] = int(passed)
     else:
         require(inventory_data is None and gpu_identity is None, "UNEXPECTED_INVENTORY_DATA")
     report = {
@@ -165,7 +177,7 @@ def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=
         "execution_scope": execution_scope,
         "metrics": metrics,
     }
-    if step == STEP_D:
+    if step in (STEP_D, STEP_F):
         report["gpu_identity"] = python_probe.validate_identity(gpu_identity)
     return report
 
@@ -174,9 +186,10 @@ def serialize(report):
     return (json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode()
 
 
-def build_ci_report(source, hashes, tests_run, tests_failed, data):
+def build_ci_report(source, hashes, tests_run, tests_failed, data, step=STEP_E):
+    require(step in CI_STEPS, "INVALID_CI_STEP")
     require(isinstance(source, str) and HEX40.fullmatch(source), "INVALID_SOURCE_COMMIT")
-    require(set(hashes) == set(E_INPUTS) and all(isinstance(v, str) and HEX64.fullmatch(v)
+    require(set(hashes) == set(STEP_INPUTS[step]) and all(isinstance(v, str) and HEX64.fullmatch(v)
             for v in hashes.values()), "INVALID_INPUT_HASHES")
     require(type(tests_run) is int and type(tests_failed) is int and
             1 <= tests_run <= 1000 and 0 <= tests_failed <= tests_run, "INVALID_TEST_COUNTS")
@@ -189,7 +202,7 @@ def build_ci_report(source, hashes, tests_run, tests_failed, data):
             0 <= data["CI_PYTHON_PATCH"] <= 999 and data["CI_PACKAGE_INSTALL_STARTED"] == 0,
             "INVALID_CI_RUNTIME")
     passed = tests_failed == 0
-    return {"schema_version": 1, "project": "KUZAI-TRAIN", "step_id": STEP_E,
+    return {"schema_version": 1, "project": "KUZAI-TRAIN", "step_id": step,
             "step_status": "PASS" if passed else "FAIL", "execution_scope": "GITHUB_ACTIONS_CPU_CI",
             "source_commit": source, "producer_sha256": hashes["tools/gogit_ci.py"],
             "input_sha256": hashes, "next_action": NEXT_E if passed else "REVIEW_CPU_CI_FAILURE",
@@ -203,7 +216,7 @@ def render(report):
     lines = [MARKER, "STEP_ID=" + report["step_id"], "STEP_STATUS=" + report["step_status"],
              "SOURCE_COMMIT=" + report["source_commit"], "EXECUTION_SCOPE=" + report["execution_scope"]]
     lines += [f"{name}={value}" for name, value in sorted(report["metrics"].items())]
-    if report["step_id"] == STEP_D:
+    if report["step_id"] in (STEP_D, STEP_F):
         identity = python_probe.validate_identity(report["gpu_identity"])
         lines += ["GPU_MODEL=" + identity["model"], "GPU_PCI_DEVICE_ID=" + identity["pci_device_id"]]
     lines.append("NEXT_ACTION=" + report["next_action"])
@@ -267,10 +280,10 @@ def backup_latest(latest, history, backup_root):
 
 def validate_report(report):
     step = report["step_id"]
-    if step == STEP_E:
+    if step in CI_STEPS:
         data = {name: report["metrics"].get(name) for name in CI_FIELDS}
         require(report == build_ci_report(report["source_commit"], report["input_sha256"],
-                report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"], data),
+                report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"], data, step),
                 "REPORT_NOT_ALLOWLISTED")
         return
     checks = {name: report["metrics"].get(name) for name in B_CHECKS} if step != STEP else None
@@ -278,6 +291,10 @@ def validate_report(report):
     identity = None
     if step == STEP_D:
         data = {name: report["metrics"].get(name) for name in python_probe.METRICS}
+        identity = report.get("gpu_identity")
+    if step == STEP_F:
+        from tools import final_audit
+        data = {name: report["metrics"].get(name) for name in final_audit.METRICS}
         identity = report.get("gpu_identity")
     require(report == build_report(report["source_commit"], report["input_sha256"],
             report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"],
@@ -311,12 +328,14 @@ def store_report(root, report, backup_root):
 def selftest(root, step=STEP):
     hashes = input_hashes(root, step)
     suite = unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_gogit.py")
-    if step in (STEP_C, STEP_D, STEP_E):
+    if step in (STEP_C, STEP_D, STEP_E, STEP_F_CI, STEP_F):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_inventory.py")])
-    if step in (STEP_D, STEP_E):
+    if step in (STEP_D, STEP_E, STEP_F_CI, STEP_F):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_python_env.py")])
-    if step == STEP_E:
+    if step in (STEP_E, STEP_F_CI, STEP_F):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_ci.py")])
+    if step in (STEP_F_CI, STEP_F):
+        suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_final_audit.py")])
     result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
     require(result.testsRun > 0 and not result.skipped and not result.expectedFailures
             and not result.unexpectedSuccesses, "INVALID_SELFTEST_RESULT")
@@ -330,7 +349,7 @@ def require_fhc2():
 
 
 def historical_step(root, prior_step):
-    require(prior_step in STEPS, "INVALID_PREVIOUS_STEP")
+    require(prior_step in (*STEPS, STEP_E), "INVALID_PREVIOUS_STEP")
     reports = root / "reports" / "assistant-results"
     history = reports / "history"
     raw = read_safe(history / (prior_step + ".json"))
@@ -366,7 +385,7 @@ def initialization_preflight(root, prior_step=STEP):
 def run_check(root, step=STEP):
     require(step in STEPS, "INVALID_STEP")
     if step != STEP:
-        prior_step = {STEP_B: STEP, STEP_C: STEP_B, STEP_D: STEP_C}[step]
+        prior_step = {STEP_B: STEP, STEP_C: STEP_B, STEP_D: STEP_C, STEP_F: STEP_E}[step]
         source, checks = initialization_preflight(root, prior_step)
     else:
         source, checks = clean_repo(root), None
@@ -387,6 +406,13 @@ def run_check(root, step=STEP):
             data, identity = python_probe.collect(root, prior["metrics"])
         except (ValueError, OSError, subprocess.SubprocessError):
             raise GogitError("PYTHON_OR_GPU_QUALIFICATION_FAILED") from None
+    if step == STEP_F:
+        require(failed == 0, "FINAL_AUDIT_SELFTEST_FAILED")
+        from tools import final_audit
+        try:
+            data, identity = final_audit.collect(root, source)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            raise GogitError("FOUNDATION_EVIDENCE_OR_RUNTIME_FAILED") from None
     after = synchronized(root) if step != STEP else clean_repo(root)
     require(after == source, "SOURCE_CHANGED")
     return build_report(source, hashes, count, failed, SCOPES[step], step, checks, data, identity)

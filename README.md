@@ -50,7 +50,7 @@ No dependency, service, hardware allocation or model choice is frozen at this st
 
 | Milestone | Objective | Status |
 | --- | --- | --- |
-| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | STEP 01D accepted; STEP 01E prepared |
+| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | STEP 01E accepted; STEP 01F final audit prepared |
 | 02 - Technical feasibility | Inventory local compute, compare training options and select a baseline | Planned |
 | 03 - Data governance | Establish provenance, license checks, immutable manifests and split isolation | Planned |
 | 04 - Pipeline qualification | Implement and test preprocessing, configuration, training and evaluation components without a real training run | Planned |
@@ -68,7 +68,7 @@ It does not replace Mini-Kuzai, inherit its training authorization or automatica
 
 #### **`GOGIT TECHNICAL REPORTING`**
 
-[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; STEP 01D is accepted on FHC2, including the independent Python environment and exact GPU identity. STEP 01E prepares the GitHub-hosted CPU CI workflow; acceptance requires a successful hosted run and verified GOGIT evidence. No training has started.
+[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; STEP 01E is accepted with a verified GitHub-hosted CPU CI run. STEP 01F prepares the foundation closure audit across committed historical evidence, final hosted CI proof, and the qualified local FHC2 environment. Closure requires its published GOGIT report. No training has started.
 
 #### **`EXECUTION AND SAFETY POLICY`**
 

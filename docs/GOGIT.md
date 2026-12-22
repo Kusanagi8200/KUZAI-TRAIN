@@ -68,4 +68,14 @@ The [CPU CI workflow](../.github/workflows/cpu-ci.yml) runs only bounded technic
 
 The hosted job emits a bounded `GOGIT_JSON` report and the SHA-256 of its canonical JSON into the job log. A separately verified successful run, job and source commit are required before the report is published to `latest` and immutable history. The workflow never pushes or modifies the repository. Report-only commits do not trigger this workflow; later technical changes can run CI without overwriting the initial STEP 01E evidence.
 
+#### **`STEP 01F / FOUNDATION FINAL AUDIT`**
+
+The final CPU workflow emits a distinct `KUZAI-TRAIN-01F-CPU-CI-PROOF-001` report. The initial STEP 01E report is immutable. A successful hosted proof and externally verified run/job receipt are stored in `reports/ci/`; the receipt binds the canonical report SHA-256, source commit, run, attempt and job. The later FHC2 audit verifies those committed proof inputs and their source ancestry, rather than claiming a new GitHub API observation from FHC2.
+
+```bash
+python3 -B tools/gogit.py --step KUZAI-TRAIN-01F-FINAL-AUDIT-001 --publish
+```
+
+The final audit checks the five historical reports (01A-01E), exact source-commit bytes and SHA-256 sums of their audit inputs, final hosted CI proof, documentation identity, independently qualified venv, and unchanged GPU identity and VRAM. It runs only the fixed technical fixtures and read-only identity queries on FHC2. A successful report closes the technical foundation, not a training protocol or scientific result. Any future model, data, training strategy, budget or execution needs a separate approved scope.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
