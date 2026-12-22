@@ -50,7 +50,7 @@ No dependency, service, hardware allocation or model choice is frozen at this st
 
 | Milestone | Objective | Status |
 | --- | --- | --- |
-| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | Planning |
+| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | GOGIT bootstrap qualified in isolation |
 | 02 - Technical feasibility | Inventory local compute, compare training options and select a baseline | Planned |
 | 03 - Data governance | Establish provenance, license checks, immutable manifests and split isolation | Planned |
 | 04 - Pipeline qualification | Implement and test preprocessing, configuration, training and evaluation components without a real training run | Planned |
@@ -65,6 +65,10 @@ No dependency, service, hardware allocation or model choice is frozen at this st
 KUZAI-TRAIN may reuse engineering lessons from Mini-Kuzai: controlled dataset preparation, reproducibility, isolated splits, bounded executions, checkpoint integrity and scientific reporting.
 
 It does not replace Mini-Kuzai, inherit its training authorization or automatically access its frozen datasets or checkpoints. Mini-Kuzai's historical results are not KUZAI-TRAIN results. The existing Mini-Kuzai training freeze and BLIND restrictions remain unchanged.
+
+#### **`GOGIT TECHNICAL REPORTING`**
+
+[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; FHC2 deployment and live publication qualification remain separate steps. No training has started.
 
 #### **`EXECUTION AND SAFETY POLICY`**
 
