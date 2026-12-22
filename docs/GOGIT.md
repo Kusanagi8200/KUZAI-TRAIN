@@ -62,4 +62,10 @@ python3 -B tools/gogit.py --step KUZAI-TRAIN-01D-PYTHON-QUALIFICATION-001 --publ
 
 The audit checks the exact venv prefix, distinct base prefix, interpreter, disabled system/user site-packages, isolated pip metadata and CLI, matching Python version and absence of PyTorch. The GPU identity is read via `nvidia-smi`: exact allowlisted NVIDIA product name and hexadecimal PCI product/vendor identifier (not a serial number or bus address); total VRAM and GPU count must match the preceding inventory. These two bounded identity strings are explicitly permitted for STEP 01D; no raw output is published. Historical reports remain unchanged. No model or ML dependency is installed, no CUDA computation or training is started, and no existing service is restarted. PyTorch/CUDA runtime qualification requires a separate authorized step.
 
+#### **`STEP 01E / GITHUB ACTIONS CPU CI`**
+
+The [CPU CI workflow](../.github/workflows/cpu-ci.yml) runs only bounded technical fixture tests on a GitHub-hosted Ubuntu 24.04 CPU runner with system Python 3.12, read-only repository permissions and credentials excluded from the checkout. The checkout action is pinned to a verified commit; no dependency installation, model loading, training, inference, BLIND access or GPU allocation is performed. The job checks the runner, repository, exact commit, disabled GPU visibility, accepted historical STEP 01D evidence and committed audit-source hashes before testing.
+
+The hosted job emits a bounded `GOGIT_JSON` report and the SHA-256 of its canonical JSON into the job log. A separately verified successful run, job and source commit are required before the report is published to `latest` and immutable history. The workflow never pushes or modifies the repository. Report-only commits do not trigger this workflow; later technical changes can run CI without overwriting the initial STEP 01E evidence.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
