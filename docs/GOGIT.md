@@ -51,4 +51,15 @@ python3 -B tools/gogit.py --step KUZAI-TRAIN-01C-READONLY-INVENTORY-001 --publis
 
 The audit verifies the preceding report and fixed committed inputs, then reads bounded CPU topology, RAM, filesystem capacity, Ubuntu/kernel versions, Python/Git versions and NVIDIA GPU/driver memory information. `nvcc` is checked only when on PATH; PyTorch distribution metadata is read without importing PyTorch. The GPU query reports a telemetry snapshot, not an allocation or workload. All public fields are allowlisted integers; raw command output, hostnames, identifiers, private paths and credentials are excluded. Capacity and availability are distinct. Missing mandatory data or failed tests stop publication. The report transaction itself writes only the GOGIT report files and the verified backup of the preceding latest pair. No model, dataset, service, package or checkpoint is modified; no training or inference is executed.
 
+#### **`STEP 01D / PYTHON ENVIRONMENT AND GPU IDENTITY`**
+
+After acceptance of STEP 01C, create a new dedicated `.venv` inside the synchronized FHC2 checkout using the standard-library `venv` module with `--copies`. The directory is ignored by Git. Bundled `ensurepip` initializes pip; no remote package source, model or dataset is needed. Stop if the directory already exists or creation fails. Do not edit the existing Mini-Kuzai environment or install into system Python.
+
+```bash
+python3 -I -m venv --copies .venv
+python3 -B tools/gogit.py --step KUZAI-TRAIN-01D-PYTHON-QUALIFICATION-001 --publish
+```
+
+The audit checks the exact venv prefix, distinct base prefix, interpreter, disabled system/user site-packages, isolated pip metadata and CLI, matching Python version and absence of PyTorch. The GPU identity is read via `nvidia-smi`: exact allowlisted NVIDIA product name and hexadecimal PCI product/vendor identifier (not a serial number or bus address); total VRAM and GPU count must match the preceding inventory. These two bounded identity strings are explicitly permitted for STEP 01D; no raw output is published. Historical reports remain unchanged. No model or ML dependency is installed, no CUDA computation or training is started, and no existing service is restarted. PyTorch/CUDA runtime qualification requires a separate authorized step.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
