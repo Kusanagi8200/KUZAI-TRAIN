@@ -41,4 +41,14 @@ python3 -B tools/gogit.py --step KUZAI-TRAIN-01B-LOCAL-INITIALIZATION-001 --publ
 
 The audit verifies the host, root user, exact checkout path, repository identity and synchronization, accepted STEP 01A report and committed test source. It runs only the bounded fixture tests (including a temporary local bare-Git publication simulation), backs up the previous latest pair and publishes the immutable STEP 01B report. Failure stops the transaction; do not overwrite or retry blindly. No training, GPU workload, model download, service restart or BLIND access is part of this step. The successful report authorizes no further execution.
 
+#### **`STEP 01C / READ-ONLY FHC2 INVENTORY`**
+
+After acceptance of the immutable STEP 01B GOGIT report, from the synchronized FHC2 checkout:
+
+```bash
+python3 -B tools/gogit.py --step KUZAI-TRAIN-01C-READONLY-INVENTORY-001 --publish
+```
+
+The audit verifies the preceding report and fixed committed inputs, then reads bounded CPU topology, RAM, filesystem capacity, Ubuntu/kernel versions, Python/Git versions and NVIDIA GPU/driver memory information. `nvcc` is checked only when on PATH; PyTorch distribution metadata is read without importing PyTorch. The GPU query reports a telemetry snapshot, not an allocation or workload. All public fields are allowlisted integers; raw command output, hostnames, identifiers, private paths and credentials are excluded. Capacity and availability are distinct. Missing mandatory data or failed tests stop publication. The report transaction itself writes only the GOGIT report files and the verified backup of the preceding latest pair. No model, dataset, service, package or checkpoint is modified; no training or inference is executed.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

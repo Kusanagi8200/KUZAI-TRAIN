@@ -50,7 +50,7 @@ No dependency, service, hardware allocation or model choice is frozen at this st
 
 | Milestone | Objective | Status |
 | --- | --- | --- |
-| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | GOGIT bootstrap qualified in isolation |
+| 01 - Project foundation | Define scope, constraints, repository structure and workflow policy | STEP 01B accepted; STEP 01C prepared |
 | 02 - Technical feasibility | Inventory local compute, compare training options and select a baseline | Planned |
 | 03 - Data governance | Establish provenance, license checks, immutable manifests and split isolation | Planned |
 | 04 - Pipeline qualification | Implement and test preprocessing, configuration, training and evaluation components without a real training run | Planned |
@@ -68,7 +68,7 @@ It does not replace Mini-Kuzai, inherit its training authorization or automatica
 
 #### **`GOGIT TECHNICAL REPORTING`**
 
-[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; The STEP 01B initialization audit is prepared; actual FHC2 validation remains pending until its GOGIT report is published. No training has started.
+[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. The implementation is qualified by isolated fixture tests; STEP 01B is accepted on FHC2. STEP 01C prepares a read-only hardware and software inventory; actual measurements require its published GOGIT report. No training has started.
 
 #### **`EXECUTION AND SAFETY POLICY`**
 

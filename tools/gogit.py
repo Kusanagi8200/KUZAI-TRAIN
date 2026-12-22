@@ -18,15 +18,21 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
+from tools import inventory as inventory_probe
+
 STEP = "KUZAI-TRAIN-01A-GOGIT-BOOTSTRAP-001"
 STEP_B = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION-001"
+STEP_C = "KUZAI-TRAIN-01C-READONLY-INVENTORY-001"
+STEPS = (STEP, STEP_B, STEP_C)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 NEXT = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION"
 NEXT_B = "KUZAI-TRAIN-01C-READONLY-INVENTORY"
+NEXT_C = "KUZAI-TRAIN-01D-PYTHON-QUALIFICATION"
 FHC2_ROOT = Path("/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN")
 B_CHECKS = ("HOST_PASS", "ROOT_PASS", "CHECKOUT_PATH_PASS", "REMOTE_SYNC_PRECHECK",
             "WORKTREE_CLEAN_PRECHECK", "PREVIOUS_GOGIT_PASS", "GIT_IDENTITY_PASS")
 INPUTS = ("tools/gogit.py", "tests/test_gogit.py")
+C_INPUTS = INPUTS + ("tools/inventory.py", "tests/test_inventory.py")
 REMOTES = {
     "https://github.com/Kusanagi8200/KUZAI-TRAIN.git",
     "git@github.com:Kusanagi8200/KUZAI-TRAIN.git",
@@ -88,9 +94,9 @@ def synchronized(root):
     return source
 
 
-def input_hashes(root):
+def input_hashes(root, step=STEP):
     hashes = {}
-    for name in INPUTS:
+    for name in C_INPUTS if step == STEP_C else INPUTS:
         path = root / name
         ensure_path(path)
         require(path.is_file(), "MISSING_AUDIT_INPUT")
@@ -101,18 +107,19 @@ def input_hashes(root):
     return hashes
 
 
-def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=STEP, checks=None):
+def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=STEP, checks=None,
+                 inventory_data=None):
     require(isinstance(source, str) and HEX40.fullmatch(source), "INVALID_SOURCE_COMMIT")
-    require(set(hashes) == set(INPUTS) and all(isinstance(v, str) and HEX64.fullmatch(v)
+    require(set(hashes) == set(C_INPUTS if step == STEP_C else INPUTS) and all(isinstance(v, str) and HEX64.fullmatch(v)
             for v in hashes.values()), "INVALID_INPUT_HASHES")
     require(type(tests_run) is int and type(tests_failed) is int and
             1 <= tests_run <= 1000 and 0 <= tests_failed <= tests_run, "INVALID_TEST_COUNTS")
-    require(step in (STEP, STEP_B), "INVALID_STEP")
+    require(step in STEPS, "INVALID_STEP")
     if step == STEP:
         require(execution_scope in ("ISOLATED_DEVELOPMENT", "LOCAL_REPOSITORY") and checks is None,
                 "INVALID_SCOPE")
     else:
-        require(execution_scope == "FHC2_LOCAL_INITIALIZATION", "INVALID_SCOPE")
+        require(execution_scope == ("FHC2_LOCAL_INITIALIZATION" if step == STEP_B else "FHC2_READONLY_INVENTORY"), "INVALID_SCOPE")
         require(isinstance(checks, dict) and set(checks) == set(B_CHECKS) and
                 all(type(v) is int and v == 1 for v in checks.values()), "INVALID_INITIALIZATION_CHECKS")
     passed = tests_failed == 0
@@ -120,14 +127,19 @@ def build_report(source, hashes, tests_run, tests_failed, execution_scope, step=
                "SELFTEST_PASS": int(passed), "TRAINING_AUTHORIZED": 0,
                "TRAINING_STARTED": 0, "BLIND_ACCESS": 0,
                "MODEL_DOWNLOAD_STARTED": 0, "SERVICE_RESTARTED": 0}
-    if step == STEP_B:
+    if step in (STEP_B, STEP_C):
         metrics.update(checks)
+    if step == STEP_C:
+        metrics.update(inventory_probe.validate(inventory_data))
+        metrics["INVENTORY_PASS"] = int(passed)
+    else:
+        require(inventory_data is None, "UNEXPECTED_INVENTORY_DATA")
     return {
         "schema_version": 1,
         "project": "KUZAI-TRAIN",
         "step_id": step,
         "step_status": "PASS" if passed else "FAIL",
-        "next_action": (NEXT if step == STEP else NEXT_B) if passed else "REVIEW_GOGIT_SELFTEST_FAILURE",
+        "next_action": {STEP: NEXT, STEP_B: NEXT_B, STEP_C: NEXT_C}[step] if passed else "REVIEW_GOGIT_SELFTEST_FAILURE",
         "source_commit": source,
         "producer_sha256": hashes[INPUTS[0]],
         "input_sha256": hashes,
@@ -205,10 +217,11 @@ def backup_latest(latest, history, backup_root):
 
 def validate_report(report):
     step = report["step_id"]
-    checks = {name: report["metrics"].get(name) for name in B_CHECKS} if step == STEP_B else None
+    checks = {name: report["metrics"].get(name) for name in B_CHECKS} if step in (STEP_B, STEP_C) else None
+    data = {name: report["metrics"].get(name) for name in inventory_probe.MAX} if step == STEP_C else None
     require(report == build_report(report["source_commit"], report["input_sha256"],
             report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"],
-            report["execution_scope"], step, checks), "REPORT_NOT_ALLOWLISTED")
+            report["execution_scope"], step, checks, data), "REPORT_NOT_ALLOWLISTED")
 
 
 def store_report(root, report, backup_root):
@@ -235,13 +248,15 @@ def store_report(root, report, backup_root):
     return sorted(str(path.relative_to(root)) for path in paths)
 
 
-def selftest(root):
-    hashes = input_hashes(root)
+def selftest(root, step=STEP):
+    hashes = input_hashes(root, step)
     suite = unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_gogit.py")
+    if step == STEP_C:
+        suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_inventory.py")])
     result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
     require(result.testsRun > 0 and not result.skipped and not result.expectedFailures
             and not result.unexpectedSuccesses, "INVALID_SELFTEST_RESULT")
-    require(input_hashes(root) == hashes, "AUDIT_INPUT_CHANGED")
+    require(input_hashes(root, step) == hashes, "AUDIT_INPUT_CHANGED")
     return hashes, result.testsRun, len(result.failures) + len(result.errors)
 
 
@@ -250,50 +265,58 @@ def require_fhc2():
     require(socket.gethostname().split(".", 1)[0] == "fhc2", "WRONG_PUBLICATION_HOST")
 
 
-def previous_step(root):
+def previous_step(root, prior_step=STEP):
+    require(prior_step in (STEP, STEP_B), "INVALID_PREVIOUS_STEP")
     reports = root / "reports" / "assistant-results"
     history = reports / "history"
-    raw = read_safe(history / (STEP + ".json"))
-    txt = read_safe(history / (STEP + ".txt"))
+    raw = read_safe(history / (prior_step + ".json"))
+    txt = read_safe(history / (prior_step + ".txt"))
     prior = json.loads(raw)
     validate_report(prior)
-    require(prior["step_id"] == STEP and prior["step_status"] == "PASS" and
-            prior["next_action"] == NEXT and serialize(prior) == raw and render(prior) == txt,
+    require(prior["step_id"] == prior_step and prior["step_status"] == "PASS" and
+            prior["next_action"] == (NEXT if prior_step == STEP else NEXT_B) and serialize(prior) == raw and render(prior) == txt,
             "PREVIOUS_STEP_NOT_ACCEPTED")
     require(read_safe(reports / "latest.json") == raw and read_safe(reports / "latest.txt") == txt,
             "PREVIOUS_STEP_NOT_LATEST")
     return prior
 
 
-def initialization_preflight(root):
+def initialization_preflight(root, prior_step=STEP):
     require_fhc2()
     ensure_path(root)
     require(root == FHC2_ROOT, "WRONG_CHECKOUT_PATH")
     source = synchronized(root)
     git(root, "var", "GIT_AUTHOR_IDENT")
     git(root, "var", "GIT_COMMITTER_IDENT")
-    prior = previous_step(root)
+    prior = previous_step(root, prior_step)
     git(root, "merge-base", "--is-ancestor", prior["source_commit"], source)
     return source, dict.fromkeys(B_CHECKS, 1)
 
 
 def run_check(root, step=STEP):
-    require(step in (STEP, STEP_B), "INVALID_STEP")
-    if step == STEP_B:
-        source, checks = initialization_preflight(root)
+    require(step in STEPS, "INVALID_STEP")
+    if step in (STEP_B, STEP_C):
+        source, checks = initialization_preflight(root, STEP if step == STEP_B else STEP_B)
     else:
         source, checks = clean_repo(root), None
-    hashes, count, failed = selftest(root)
-    after = synchronized(root) if step == STEP_B else clean_repo(root)
+    hashes, count, failed = selftest(root, step)
+    data = None
+    if step == STEP_C:
+        require(failed == 0, "INVENTORY_SELFTEST_FAILED")
+        try:
+            data = inventory_probe.collect(root)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            raise GogitError("INVENTORY_QUERY_FAILED") from None
+    after = synchronized(root) if step in (STEP_B, STEP_C) else clean_repo(root)
     require(after == source, "SOURCE_CHANGED")
-    scope = "FHC2_LOCAL_INITIALIZATION" if step == STEP_B else "LOCAL_REPOSITORY"
-    return build_report(source, hashes, count, failed, scope, step, checks)
+    scope = {STEP: "LOCAL_REPOSITORY", STEP_B: "FHC2_LOCAL_INITIALIZATION", STEP_C: "FHC2_READONLY_INVENTORY"}[step]
+    return build_report(source, hashes, count, failed, scope, step, checks, data)
 
 
 def publish(root, step=STEP):
-    require(step in (STEP, STEP_B), "INVALID_STEP")
+    require(step in STEPS, "INVALID_STEP")
     require_fhc2()
-    if step == STEP_B:
+    if step in (STEP_B, STEP_C):
         ensure_path(root)
         require(root == FHC2_ROOT, "WRONG_CHECKOUT_PATH")
     source = synchronized(root)
@@ -327,7 +350,7 @@ def publish(root, step=STEP):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--step", choices=[STEP, STEP_B], required=True)
+    parser.add_argument("--step", choices=STEPS, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="read-only technical self-test")
     mode.add_argument("--publish", action="store_true", help="explicitly authorized Git publication")
