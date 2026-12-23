@@ -130,4 +130,8 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 
 [Source audit and historical projection](docs/steps/STEP-05A-ECOSYSTEM-PROJECTION.md) provides bounded public technical evidence with live training and resource states explicitly unknown. Producer-side qualification only; KUZAI-AGENTS and KUZAI-MONITOR consumer binding is not deployed.
 
+#### **`STEP 05B - READ-ONLY AGENTS BINDING`**
+
+[Qualified agent binding evidence](docs/steps/STEP-05B-AGENTS-BINDING.md) records KUZAI-AGENTS PR #82, 182/182 hosted CPU tests and the historical consultation monitor boundary. Runtime binding and deployment remain separate.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
