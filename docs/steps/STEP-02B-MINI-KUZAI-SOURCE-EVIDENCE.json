@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "source_repository": "Kusanagi8200/Mini-Kuzai",
+  "source_commit": "91ee77ab7b3443fbb0be1d220f578de2f2dc356f",
+  "evidence_scope": "PUBLIC_SOURCE_AND_AGGREGATE_REPORTS_ONLY",
+  "sources": [
+    {
+      "path": ".github/workflows/ci-public-cpu-matrix.yml",
+      "git_blob": "868e2730a41c82921873866bc0a2d46233f92f08",
+      "sha256": "653edd15cfcd0a3337dbccf0f7b2f4ba54ea6bcecd0fe475375a65324415da90",
+      "size": 3903
+    },
+    {
+      "path": "automation/dev-flow/receipts/V86-final.json",
+      "git_blob": "bbc229acc4d0877773e5ac3c777afaf90a0eefc9",
+      "sha256": "ac25af2af552aa6bcce7aa6518c94403a858fd24a50f5651eb0d927aeb74a76f",
+      "size": 412
+    },
+    {
+      "path": "docs/V86-CONTROLLED-SCIENTIFIC-WORKFLOW-001.md",
+      "git_blob": "e031ee2d2e5714e81a72b9da461ad84bbd9f875f",
+      "sha256": "78b0a1c614cbc0e72200535b0883ce2fc09f314f715ca00df7eaf11a56590a77",
+      "size": 4115
+    },
+    {
+      "path": "mini_kuzai/phase03_conversation.py",
+      "git_blob": "6da3a9b9bdf85f91be297ee839bb1ba647156bc3",
+      "sha256": "ec75bff1abec33d3f6b7fde5cada462b66b7c484f006685c31761fb4d1dd7e2f",
+      "size": 1760
+    },
+    {
+      "path": "mini_kuzai/phase03_model.py",
+      "git_blob": "4c4dac2f593af69011f7aa057203b152fdc8d7ca",
+      "sha256": "bba1fd916d4e0bcf8ef2902d8e6768db51774fc07472535e1db359f048259bb9",
+      "size": 6051
+    },
+    {
+      "path": "mini_kuzai/phase03_segmentation.py",
+      "git_blob": "c8f935901bba69ee3acdd9959c28cf2b5e3e325f",
+      "sha256": "e8bf14c7bc90561c4d9e976f971ef603d75ec6158bd304a24b8ea35b0c86ecc8",
+      "size": 5419
+    },
+    {
+      "path": "mini_kuzai/phase03_v60_model.py",
+      "git_blob": "0b13d82e14e53d18fd25e42d75867f43c2c615ed",
+      "sha256": "0fff9e4aebe992bf4e85ed722d5ddb5cd8dc141742be559b5f23369c21ee0dbf",
+      "size": 2288
+    },
+    {
+      "path": "mini_kuzai/phase03_v62_margin_loss.py",
+      "git_blob": "ea93e82fcfeabff3378ff1c6ca2bf331fbc74bce",
+      "sha256": "119b56d1e3ab43d68d9d9a6ab703b0e08abc0215c36adcf3c3eda2eaff4822ce",
+      "size": 5281
+    },
+    {
+      "path": "mini_kuzai/phase03_v62_trainer.py",
+      "git_blob": "d16da9eea359e5af50335e5b7d0745094ce9585b",
+      "sha256": "5f8a43c12c8b36da462cc2e3823143051cb6642435013a964280f93c93ab123a",
+      "size": 82708
+    },
+    {
+      "path": "mini_kuzai/tokenizer_v56.py",
+      "git_blob": "e36589a107fec75d13e77c0c88e03da337fab88f",
+      "sha256": "670d55ec9fe97662f28a81f31f0792a8be9b9391fd0949eca8d0ae664d8a166d",
+      "size": 14775
+    },
+    {
+      "path": "reports/assistant-results/history/PHASE03-SMOLTALK-V81-CONTINUATION-TRAIN-001.txt",
+      "git_blob": "5bb711958a4a1f1398ffa2ca88942fb3e987640b",
+      "sha256": "ae9202da0a1e53b4c7e23ab75231a58b11e93bd6b9eeced93f8518d3a480b470",
+      "size": 1065
+    },
+    {
+      "path": "reports/assistant-results/history/PHASE03-SMOLTALK-V86-CONTROLLED-SCIENTIFIC-FINAL-001.json",
+      "git_blob": "91272c824b0a0a662abaa2afc5c236e9b74f7493",
+      "sha256": "13a1e333151696f240cea99e30019d3537c65dc65a355333155c00384f6af950",
+      "size": 2692
+    },
+    {
+      "path": "reports/assistant-results/latest.txt",
+      "git_blob": "d784d4bd9ad306edc9c78047b6f399cf86f2e90c",
+      "sha256": "453059f5074971b8f19f34f71410a9e3940524a3888e5d985c1580c71d6398e2",
+      "size": 961
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob": "d2cab76a9c13995ff9c6e76266c4daad45c1265e",
+      "sha256": "127dc5c12d5a76f41bccc255b54e47ae4570d4b6ccad70847a796a7dd8f11525",
+      "size": 142
+    },
+    {
+      "path": "tools/phase03_v81_v62_continuation_authorization.py",
+      "git_blob": "13fd0fab63b30b8fbd0f6a3fbb46133e09c200dd",
+      "sha256": "7791db19f49e3ea4f662bc7f72f742efa6db5763ed01dab8735387f493538d0a",
+      "size": 15299
+    },
+    {
+      "path": "tools/run_v62_train_run_001_loop_job.py",
+      "git_blob": "48306d8295e3e6e215bffa393814d0f8e76b653e",
+      "sha256": "fa2c91b5dba23b861292f9010dfc53d45dcfb91bcddb1949fe5c9927ff1c2b69",
+      "size": 6671
+    },
+    {
+      "path": "tools/train_v62_margin.py",
+      "git_blob": "078285b6475d05499a601fbc63daa61c887afac3",
+      "sha256": "c54ace8450d2f647c00944418170b237d875394d2568866c5b7f74c0aaef9317",
+      "size": 2306
+    },
+    {
+      "path": "tools/train_v81_v62_continuation.py",
+      "git_blob": "3e5b448f0f5fc9cb212a6dfdf5dffbd39ce63ba8",
+      "sha256": "c0f033beec9e9b21a4dc89a2d55bd71e3fe813332213d824e2f0f48edf948b7d",
+      "size": 11830
+    },
+    {
+      "path": "tools/v86_scientific_gate.py",
+      "git_blob": "fc597233b8e96ec828185ff6bc12d7caa485a392",
+      "sha256": "bcf5b508bae24fd30a47f5cdf6cc7ef22ece7908e1e28bdc310fb9dc39bfad7a",
+      "size": 14500
+    },
+    {
+      "path": "tools/v86_scientific_runner.py",
+      "git_blob": "b942d164f041f1fa91c8c26ba42d5de01e89b0e0",
+      "sha256": "338b71514bb6f1f4efa43bcfc40a3f8fffe4ace7490d614cb205f1f1611c339a",
+      "size": 12620
+    }
+  ],
+  "observations": {
+    "MODEL_PARAMETERS": 1184512,
+    "MODEL_VOCAB_SIZE": 1024,
+    "MODEL_CONTEXT_LENGTH": 2048,
+    "HISTORICAL_V81_TRAIN_PASS": 1,
+    "HISTORICAL_V81_FINAL_STEPS": 136,
+    "HISTORICAL_V81_FINAL_EXPOSURE": 1181302,
+    "HISTORICAL_V81_WINDOW_CLOSED": 1,
+    "HISTORICAL_V86_CONTROLLED_PASS": 1,
+    "HISTORICAL_V86_CPU_REPLICAS": 2,
+    "HISTORICAL_V86_PEAK_MEMORY_AVAILABLE": 0
+  }
+}
