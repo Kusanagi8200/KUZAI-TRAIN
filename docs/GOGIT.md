@@ -116,4 +116,8 @@ Hosted CPU CI verifies the pinned KUZAI-AGENTS source review manifest, STEP 03-0
 
 Hosted CPU CI validates the externally reviewed KUZAI-AGENTS PR #82 successful CPU/source evidence, immutable STEP 05A source hashes and regression fixtures. The isolated KUZ-MINI tool and Monitor consultation metadata are qualified in the upstream repository only, not deployed. The report grants no runtime, service, training or V87 authority.
 
+#### **`STEP 05C-01 / GROUPED SYNC RECEIPT`**
+
+[Grouped receipt qualification](steps/STEP-05C-01-GROUP-SYNC-RECEIPT.md) preserves version 1 history and adds optional version 2 KUZAI-AGENTS source and verified backup metadata. Hosted CPU tests use two isolated bare remotes, never FHC2. A real grouped receipt requires explicit host-side sync and publication. Deployment remains separately reviewed.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

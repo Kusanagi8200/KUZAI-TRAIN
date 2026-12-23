@@ -21,6 +21,19 @@ class SyncReceiptTests(unittest.TestCase):
                 s.validate_receipt(bad)
         self.assertIn(b"REMOTE_SYNC_PREPUBLICATION=PASS", s.render(r))
 
+    def test_group_version_and_legacy_compatibility(self):
+        old = self.receipt()
+        self.assertEqual(old["schema_version"], 1)
+        self.assertNotIn(b"AGENTS_SOURCE_COMMIT", s.render(old))
+        group = s.build_receipt("a"*40, g.STEP, "b"*64, "c"*64, "d"*40)
+        self.assertEqual(s.validate_receipt(group), group)
+        self.assertEqual(group["schema_version"], 2)
+        self.assertIn(b"AGENTS_REMOTE_SYNC_PREPUBLICATION=PASS", s.render(group))
+        with self.assertRaises(g.GogitError):
+            s.validate_receipt({**group, "schema_version": 1})
+        with self.assertRaises(g.GogitError):
+            s.validate_receipt({**group, "metrics": {**group["metrics"], "AGENTS_BACKUP_INTEGRITY": 0}})
+
     def test_separate_immutable_history(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -80,3 +93,26 @@ class SyncReceiptTests(unittest.TestCase):
                 self.assertEqual(len(g.git(root, "diff-tree", "--no-commit-id", "--name-only", "-r",
                                            commit).splitlines()), 4)
                 self.assertTrue(list((base/"backups").glob("*/repo.bundle")))
+                agents = base/"agents"
+                agents_remote = base/"agents.git"
+                agents.mkdir(); agents_remote.mkdir()
+                g.git(agents, "init", "--template=", "-b", "main")
+                g.git(agents_remote, "init", "--template=", "--bare", "-b", "main")
+                for key, value in (("user.name", "Fixture"), ("user.email", "fixture@example.invalid"),
+                                   ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
+                    g.git(agents, "config", key, value)
+                g.git(agents, "commit", "--allow-empty", "-m", "fixture agents")
+                agents_source = g.git(agents, "rev-parse", "HEAD")
+                g.git(agents, "remote", "add", "origin", str(agents_remote))
+                g.git(agents, "push", "origin", "HEAD:refs/heads/main")
+                with patch.object(s, "AGENTS_ROOT", agents), patch.object(s, "AGENTS_REMOTES", {str(agents_remote)}), \
+                     patch.object(s, "AGENTS_BACKUPS", base/"agents-backups"):
+                    with self.assertRaisesRegex(g.GogitError, "EXPECTED_AGENTS_SOURCE_MISMATCH"):
+                        s.publish(root, commit, "e"*40)
+                    group, group_commit = s.publish(root, commit, agents_source)
+                    self.assertEqual(group["agents_source_commit"], agents_source)
+                    self.assertEqual(group["schema_version"], 2)
+                    self.assertEqual(g.synchronized(root), group_commit)
+                    self.assertEqual(s.agents_synchronized(agents_source), agents_source)
+                    self.assertTrue(list((base/"agents-backups").glob("*/repo.bundle")))
+                    self.assertEqual(g.previous_step(root), report)
