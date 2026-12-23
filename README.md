@@ -1,6 +1,6 @@
 #### **`KUZAI-TRAIN`**
 
-[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZAI-TRAIN)&#8202;![KUZAI-TRAIN](https://img.shields.io/badge/KUZAI--TRAIN-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![LLM TRAINING](https://img.shields.io/badge/LLM%20TRAINING-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-PLANNING-DFB317?style=flat-square)
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZAI-TRAIN)&#8202;![KUZAI-TRAIN](https://img.shields.io/badge/KUZAI--TRAIN-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![LLM TRAINING](https://img.shields.io/badge/LLM%20TRAINING-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-INTEGRATION%20QUALIFIED-555555?style=flat-square)
 
 
 ##### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
@@ -21,6 +21,8 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Native engine | V62 trainer / V60 model; V81 historical continuation, source audit in STEP 02B |
 | Runtime and hardware qualification | STEP 03 operator-reported FHC2 Python/PyTorch/CUDA/BF16 synthetic qualification; no training |
 | Adapter and execution control | STEP 02C-02 metadata-only adapter and STEP 04 synthetic resource/telemetry contracts; production adapter not implemented |
+| Ecosystem integration | STEP 05J deployed and qualified; 104 CPU tests; historical consultation only |
+| Live training supervision | STEP 05K pending |
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
 
@@ -44,7 +46,7 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Resource control | FHC2 resource and concurrency checks, bounded execution, preservation of existing services |
 | Artifact protection | Read-only checkpoint identity, capacity and backup verification; native format remains MINI-KUZAI |
 | Technical CI and reports | GitHub-hosted CPU synthetic fixture tests and bounded GOGIT evidence |
-| Telemetry | Future read-only KUZAI-AGENTS / KUZAI-MONITOR integration |
+| Telemetry | Historical consultation deployed and qualified; live training telemetry pending |
 
 FHC2 remains the local target. No ML dependency installation, model change, runtime transition, service allocation or execution is approved by this document.
 
@@ -78,9 +80,9 @@ The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILIT
 | --- | --- | --- |
 | 01 - Project foundation | Repository, GOGIT, FHC2 inventory and isolated Python environment | Closed - STEP 01F PASS |
 | 02 - Native engine and adapter scope | Preserve historical STEP 02A; audit native MINI-KUZAI engine and define adapter contract | STEP 02B PASS; STEP 02C-02 contract and fixture qualification |
-| 03 - Runtime qualification | Separately approved read-only check of existing MINI-KUZAI venv, CUDA/BF16, resources and storage | Planned |
+| 03 - Runtime qualification | Separately approved read-only check of existing MINI-KUZAI venv, CUDA/BF16, resources and storage | Qualified |
 | 04 - Adapter qualification | Metadata-only resource and telemetry fixtures; authorization, artifact identity and entry-point interface remain synthetic | CPU CI qualification |
-| 05 - Ecosystem integration | Isolated read-only KUZAI-AGENTS / KUZAI-MONITOR telemetry | Planned |
+| 05 - Ecosystem integration | Historical consultation and live training supervision | STEP 05J PASS; STEP 05K pending |
 | 06 - Authorized execution | Only under a new explicit MINI-KUZAI scientific protocol and authorization | Not authorized |
 
 #### **`RELATION TO MINI-KUZAI`**
@@ -137,5 +139,31 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 #### **`STEP 05C-01 - GROUPED SYNCHRONIZATION`**
 
 [Grouped synchronization receipts](docs/steps/STEP-05C-01-GROUP-SYNC-RECEIPT.md) bind both KUZAI-TRAIN and KUZAI-AGENTS clean synchronized source commits in a separate GOGIT receipt. CPU qualification only; live synchronization and controlled deployment are separate.
+
+#### **`STEP 05J - ECOSYSTEM INTEGRATION QUALIFICATION`**
+
+Historical KUZAI-TRAIN consultation is deployed on FHC2 through the
+isolated KUZ-MINI profile and KUZAI-MONITOR.
+
+- KUZAI-TRAIN: 104 CPU tests passed.
+- KUZAI-AGENTS: 190 local CPU tests passed; remote CI passed.
+- Controlled SSE and deployed agent qualification: 3/3 each.
+- Monitor: three batches, six requests and three tool events verified.
+- Database integrity, PHP and HTTP checks passed.
+- Model server PID preserved during deployment.
+- Initial automatic consultation failures remain documented.
+
+[Final GOGIT qualification](reports/assistant-results/history/KUZAI-TRAIN-05J-INTEGRATION-QUALIFICATION-001.txt).
+
+#### **`STEP 05K - LIVE TRAINING SUPERVISION`**
+
+Pending implementation and qualification of native trainer progress
+collection, protected live snapshots, resource monitoring and PHP
+dashboard integration. Synthetic fixtures must qualify the pipeline
+before any separately authorized scientific training.
+
+Historical qualification data must not be presented as live training
+state. STEP 06 remains gated. No training, BLIND access or V87 start
+is authorized.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
