@@ -126,4 +126,8 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 
 [Local sync receipt workflow](docs/steps/STEP-04B-SYNC-RECEIPTS.md) qualifies separate immutable receipts under `reports/sync/`. Hosted CPU tests use an isolated fixture remote. Actual receipt publication requires explicit operator action on FHC2; no model, training or service operation is involved.
 
+#### **`STEP 05A - READ-ONLY ECOSYSTEM PROJECTION`**
+
+[Source audit and historical projection](docs/steps/STEP-05A-ECOSYSTEM-PROJECTION.md) provides bounded public technical evidence with live training and resource states explicitly unknown. Producer-side qualification only; KUZAI-AGENTS and KUZAI-MONITOR consumer binding is not deployed.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

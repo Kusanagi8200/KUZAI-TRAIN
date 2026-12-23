@@ -108,4 +108,8 @@ GitHub-hosted CPU CI verifies the historical STEP 03 report and its original inp
 
 The [sync receipt contract](steps/STEP-04B-SYNC-RECEIPTS.md) adds an explicitly authorized FHC2 publisher under `reports/sync/`, separate from immutable technical reports. GitHub Actions CPU qualifies it on a temporary bare Git remote, verifies accepted STEP 04 source hashes and regression fixtures; it performs no real FHC2 synchronization or publication. Both latest pairs remain separate. The reader must distinguish prepublication synchronization from the new receipt commit. No training or V87 authorized.
 
+#### **`STEP 05A / READ-ONLY ECOSYSTEM PROJECTION`**
+
+Hosted CPU CI verifies the pinned KUZAI-AGENTS source review manifest, STEP 03-04B historical reports and the actual immutable FHC2 sync receipt publication evidence, then qualifies the bounded historical JSON projection and regression fixtures. It does not run KUZAI-AGENTS, contact FHC2, measure live resources, authorize training or modify monitor/services. Next review the separate read-only consumer binding. V87 remains prohibited.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

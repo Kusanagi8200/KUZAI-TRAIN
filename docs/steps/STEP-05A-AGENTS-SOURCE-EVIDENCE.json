@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "source_repository": "Kusanagi8200/KUZAI-AGENTS",
+  "source_commit": "61273ea9dc699cd24c1071a0c28b36f168265da5",
+  "evidence_scope": "PUBLIC_SOURCE_ONLY",
+  "sources": [
+    {
+      "git_blob": "34dba461a71744ac089a300b64e3414b342c859f",
+      "path": "config/kuzai-monitor-export.service",
+      "sha256": "be303e42462087e694df76c8a6d7149fb57120e396147d47476efb948a3965ed",
+      "size": 568
+    },
+    {
+      "git_blob": "d469b23f40c94e94cd19476fa9e57c18a2d0f5c1",
+      "path": "core/agent_engine.py",
+      "sha256": "f0af5fbb8ca95e2a398b6ed9ee3f350cf12c3c93590949dedeb52ceae761a294",
+      "size": 21047
+    },
+    {
+      "git_blob": "ed22f69125d5935182aef5b15d289e5bbfeef9ca",
+      "path": "core/agent_telemetry.py",
+      "sha256": "3bc964377733220a8cf214640375f20d70a1f7fbcabd972f744f78892874a7ef",
+      "size": 6632
+    },
+    {
+      "git_blob": "39f9ca4c6879069ccb03bc2fe49796ea60f9ed62",
+      "path": "monitor/agent_metrics.php",
+      "sha256": "607746c84aec96f293d5fc06fc765024d2f665dc1d8582367441fa9c57da46a5",
+      "size": 4754
+    },
+    {
+      "git_blob": "9746fe4cc1a45121db1fc9a45c5cef3680d7bee1",
+      "path": "monitor/agent_render.js",
+      "sha256": "5a182199c8b7e1900d34bf78737a2156ce851cebe93dd6bbc77a18f5b322c89c",
+      "size": 2482
+    },
+    {
+      "git_blob": "31e90ba21c5ba92af5f9d2f6764afe62b34535f8",
+      "path": "tests/test_gogit_projection.py",
+      "sha256": "5fdb38932463de395a08fdee7b2f6b0281706fad44130f7482bd1702aced62a1",
+      "size": 1436
+    },
+    {
+      "git_blob": "9a484f1e0b50a4c0f04c70c0b491edaeb5c3106a",
+      "path": "tools/export_gogit_monitor.py",
+      "sha256": "0060e77f7e55b10a879f63d5f6f81cb7f210fa012dfe878134bd13e1391f87da",
+      "size": 2121
+    },
+    {
+      "git_blob": "c3e1654f3539b9e9bc79d348e0ec876e2887f832",
+      "path": "tools/export_scientific_history.py",
+      "sha256": "bf6993431fb0c52de74e5d438e9eb0efff1103bdb975d6fb53afc8e9c94ecc5f",
+      "size": 4125
+    },
+    {
+      "git_blob": "b1904e0580f4f1811acd44c88555abc0a7ee02ef",
+      "path": "tools/gogit_projection.py",
+      "sha256": "53749bb42b183c1efab4695cc3aa0941986adccdfe4263919e501026c7dc4cb5",
+      "size": 2102
+    },
+    {
+      "git_blob": "ad8d3f4821ff7a2a6f24950dbe998d6d5c90ebfc",
+      "path": "tools/monitor_export.py",
+      "sha256": "cf09c58d10a981e1a7e0a57ad67f3e267be62924b026f1534dcd6d9bcf7f9373",
+      "size": 2939
+    }
+  ]
+}
