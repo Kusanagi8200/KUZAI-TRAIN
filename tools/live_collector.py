@@ -6,6 +6,7 @@ from pathlib import Path
 from tools.live_training import project_history, read_bounded
 from tools.live_process import inspect_process, RUN_ROOT
 from tools.live_state import correlate
+from tools.live_active import collect_active
 
 REPO = Path("/root/GitHub-Mini-Kuzai/Mini-Kuzai")
 
@@ -65,5 +66,11 @@ def collect(run_dir):
 
     elif process["identity_verified"]:
         result["state"] = "UNVERIFIED"
+        if source_ok:
+            active = collect_active(run, process, verify_sources)
+            if active is not None:
+                result["state"] = active["state"]
+                result["live"] = active["live"]
+                result["metrics"] = active
 
     return result
