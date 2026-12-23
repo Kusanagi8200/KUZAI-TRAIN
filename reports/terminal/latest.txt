@@ -1,79 +1,30 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T19:08:14Z
-SOURCE_COMMIT=696b6687b334658cf5d129df822955990e766be8
+TIMESTAMP_UTC=2026-12-23T19:10:15Z
+SOURCE_COMMIT=d75bbbcc2eed91557c79c5012c0c657b5bf1b826
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-NETWORK-CORRECTIONS-01
-active
-{
-    "models": [
-        {
-            "name": "qwen3.5-9b-q4km",
-            "model": "qwen3.5-9b-q4km",
-            "modified_at": "",
-            "size": "",
-            "digest": "",
-            "type": "model",
-            "description": "",
-            "tags": [
-                ""
-            ],
-            "capabilities": [
-                "completion"
-            ],
-            "parameters": "",
-            "details": {
-                "parent_model": "",
-                "format": "gguf",
-                "family": "",
-                "families": [
-                    ""
-                ],
-                "parameter_size": "",
-                "quantization_level": ""
-            }
-        }
-    ],
-    "object": "list",
-    "data": [
-        {
-            "id": "qwen3.5-9b-q4km",
-            "aliases": [
-                "qwen3.5-9b-q4km"
-            ],
-            "tags": [],
-            "object": "model",
-            "created": 1798052893,
-            "owned_by": "llamacpp",
-            "meta": {
-                "vocab_type": 2,
-                "n_vocab": 248320,
-                "n_ctx_train": 262144,
-                "n_embd": 4096,
-                "n_params": 8953803264,
-                "size": 5616076800
-            }
-        }
-    ]
-}
+STEP_ID=KUZAI-NETWORK-CORRECTIONS-02
+/usr/local/bin/majkuznetwork: Réussi
+/root/KUZAI-NETWORK-backups/20261223T191015Z-UMASK-Bgc4TW/majkuznetwork: Réussi
+--- /usr/local/bin/majkuznetwork	2026-12-23 19:45:23.179956451 +0100
++++ /usr/local/bin/.majkuznetwork.azReqz	2026-12-23 20:10:15.340936197 +0100
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+-umask 077
++umask 022
+ export GIT_TERMINAL_PROMPT=0
+
+ test "$(hostname -s)" = fhc2
 750 root:root /usr/local/bin/majkuznetwork
-c25d342f7c031eea2a101cc604d76c118c7f5c0c6944771cedbb038ba0eb1e4c  /usr/local/bin/majkuznetwork
-3:umask 077
-15:BACKUP_ROOT=/root/KUZAI-NETWORK-backups
-16:mkdir -p "$BACKUP_ROOT"
-17:BACKUP=$(mktemp -d "$BACKUP_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-PULL-XXXXXX")
-40:echo "BACKUP_PATH=$BACKUP"
-75:    archive="$BACKUP/${repo//\//_}.tar.gz"
-77:    tar -czf "$archive" \
-80:    tar -tzf "$archive" >/dev/null
-84:    echo 'BACKUP_INTEGRITY=PASS'
-88:        pull --ff-only origin "$branch"
-110:echo "BACKUP_PATH=$BACKUP"
-active
-active
-active
-DIAGNOSTIC_STATUS=PASS
+37a942e1cec7cf3bfc392c777cb5d9c91ab603e60178f03a49598c9dbb159d2f  /usr/local/bin/majkuznetwork
+BACKUP_PATH=/root/KUZAI-NETWORK-backups/20261223T191015Z-UMASK-Bgc4TW
+BACKUP_INTEGRITY=PASS
+UMASK_CORRECTION=PASS
+SYNTAX_CHECK=PASS
+GLOBAL_PULL_EXECUTED=0
 TRAINING_STARTED=0
 V87_STARTED=0
+STEP_STATUS=PASS
