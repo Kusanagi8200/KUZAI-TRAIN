@@ -1,97 +1,79 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T18:42:39Z
-SOURCE_COMMIT=ef8b165feb00b5fa295a7047eefc9c90cbb2c7b8
+TIMESTAMP_UTC=2026-12-23T19:08:14Z
+SOURCE_COMMIT=696b6687b334658cf5d129df822955990e766be8
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-NETWORK-GLOBAL-SYNC-MAPPING
-=== MAJTHEKUZNETWORK ===
-COMMAND_NOT_RESOLVED
-=== FHC2 REPOSITORIES ===
-
-REPOSITORY=/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN
-BRANCH=main
-LOCAL_HEAD=ef8b165feb00b5fa295a7047eefc9c90cbb2c7b8
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-TRAIN
-WORKTREE=CLEAN
-REMOTE_HEAD=ef8b165feb00b5fa295a7047eefc9c90cbb2c7b8
-REMOTE_SYNC=PASS
-
-REPOSITORY=/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS
-BRANCH=main
-LOCAL_HEAD=839b76a70d7a92a4eb2368349e7c660bff8426b9
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-AGENTS
-WORKTREE=CLEAN
-REMOTE_HEAD=839b76a70d7a92a4eb2368349e7c660bff8426b9
-REMOTE_SYNC=PASS
-
-REPOSITORY=/root/GitHub-Mini-Kuzai/Mini-Kuzai
-BRANCH=main
-LOCAL_HEAD=91ee77ab7b3443fbb0be1d220f578de2f2dc356f
-GITHUB_REPOSITORY=Kusanagi8200/Mini-Kuzai
-WORKTREE=CLEAN
-REMOTE_HEAD=91ee77ab7b3443fbb0be1d220f578de2f2dc356f
-REMOTE_SYNC=PASS
-
-REPOSITORY=/root/GitHub-Mini-Kuzai/Mini-Kuzai_YOUTUBE
-BRANCH=main
-LOCAL_HEAD=1e89c62aed86e74631942791a4198573c5d68a0c
-GITHUB_REPOSITORY=Kusanagi8200/Mini-Kuzai_YOUTUBE
-WORKTREE=CLEAN
-REMOTE_HEAD=1e89c62aed86e74631942791a4198573c5d68a0c
-REMOTE_SYNC=PASS
-
-REPOSITORY=/var/www/KUZAI-CHAT
-BRANCH=main
-LOCAL_HEAD=4a0b3dadeed0543020da344d5041ef568ae26ddb
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-CHAT
-WORKTREE=CLEAN
-REMOTE_HEAD=4a0b3dadeed0543020da344d5041ef568ae26ddb
-REMOTE_SYNC=PASS
-
-REPOSITORY=/root/KUZAI-CHAT
-BRANCH=main
-LOCAL_HEAD=4a0b3dadeed0543020da344d5041ef568ae26ddb
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-CHAT
-WORKTREE=CLEAN
-REMOTE_HEAD=4a0b3dadeed0543020da344d5041ef568ae26ddb
-REMOTE_SYNC=PASS
-
-REPOSITORY=/root/GOGIT-KUZAI-CHAT
-BRANCH=ops/gogit-kuzai-chat
-LOCAL_HEAD=a29e5ff59b824b1591392a35fdc66147e9a72308
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-CHAT
-WORKTREE=CLEAN
-REMOTE_HEAD=a29e5ff59b824b1591392a35fdc66147e9a72308
-REMOTE_SYNC=PASS
-
-REPOSITORY=/var/www/html/KUZAI-MONITOR
-BRANCH=main
-LOCAL_HEAD=48b5c0587eac3e1d21a8510014224d818a8674d8
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI-MONITOR
-WORKTREE=CLEAN
-REMOTE_HEAD=48b5c0587eac3e1d21a8510014224d818a8674d8
-REMOTE_SYNC=PASS
-
-REPOSITORY=/var/www/KUZAI.ORG-VS2
-BRANCH=main
-LOCAL_HEAD=53cae8c444209602709b2be90775e95ce250a9d3
-GITHUB_REPOSITORY=Kusanagi8200/KUZAI.ORG-VS2
-WORKTREE=CLEAN
-REMOTE_HEAD=b2e6c2642fd70a5e13ff59bd98a4fd9da36a6432
-REMOTE_SYNC=DIVERGENCE
-
-REPOSITORY=/root/GitHub-KUZCOIN/KUZCOIN
-BRANCH=main
-LOCAL_HEAD=0d7d647a40baecab08eab5c534f979eb6c0415f8
-GITHUB_REPOSITORY=Kusanagi8200/KUZCOIN
-WORKTREE=CLEAN
-REMOTE_HEAD=0d7d647a40baecab08eab5c534f979eb6c0415f8
-REMOTE_SYNC=PASS
-
-PRODUCTION_MODIFIED=0
+STEP_ID=KUZAI-NETWORK-CORRECTIONS-01
+active
+{
+    "models": [
+        {
+            "name": "qwen3.5-9b-q4km",
+            "model": "qwen3.5-9b-q4km",
+            "modified_at": "",
+            "size": "",
+            "digest": "",
+            "type": "model",
+            "description": "",
+            "tags": [
+                ""
+            ],
+            "capabilities": [
+                "completion"
+            ],
+            "parameters": "",
+            "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "",
+                "families": [
+                    ""
+                ],
+                "parameter_size": "",
+                "quantization_level": ""
+            }
+        }
+    ],
+    "object": "list",
+    "data": [
+        {
+            "id": "qwen3.5-9b-q4km",
+            "aliases": [
+                "qwen3.5-9b-q4km"
+            ],
+            "tags": [],
+            "object": "model",
+            "created": 1798052893,
+            "owned_by": "llamacpp",
+            "meta": {
+                "vocab_type": 2,
+                "n_vocab": 248320,
+                "n_ctx_train": 262144,
+                "n_embd": 4096,
+                "n_params": 8953803264,
+                "size": 5616076800
+            }
+        }
+    ]
+}
+750 root:root /usr/local/bin/majkuznetwork
+c25d342f7c031eea2a101cc604d76c118c7f5c0c6944771cedbb038ba0eb1e4c  /usr/local/bin/majkuznetwork
+3:umask 077
+15:BACKUP_ROOT=/root/KUZAI-NETWORK-backups
+16:mkdir -p "$BACKUP_ROOT"
+17:BACKUP=$(mktemp -d "$BACKUP_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-PULL-XXXXXX")
+40:echo "BACKUP_PATH=$BACKUP"
+75:    archive="$BACKUP/${repo//\//_}.tar.gz"
+77:    tar -czf "$archive" \
+80:    tar -tzf "$archive" >/dev/null
+84:    echo 'BACKUP_INTEGRITY=PASS'
+88:        pull --ff-only origin "$branch"
+110:echo "BACKUP_PATH=$BACKUP"
+active
+active
+active
+DIAGNOSTIC_STATUS=PASS
 TRAINING_STARTED=0
-BLIND_ACCESS=0
 V87_STARTED=0
-NEXT_ACTION=REVIEW_GLOBAL_SYNC_MAPPING
