@@ -134,4 +134,8 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 
 [Qualified agent binding evidence](docs/steps/STEP-05B-AGENTS-BINDING.md) records KUZAI-AGENTS PR #82, 182/182 hosted CPU tests and the historical consultation monitor boundary. Runtime binding and deployment remain separate.
 
+#### **`STEP 05C-01 - GROUPED SYNCHRONIZATION`**
+
+[Grouped synchronization receipts](docs/steps/STEP-05C-01-GROUP-SYNC-RECEIPT.md) bind both KUZAI-TRAIN and KUZAI-AGENTS clean synchronized source commits in a separate GOGIT receipt. CPU qualification only; live synchronization and controlled deployment are separate.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

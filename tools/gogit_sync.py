@@ -14,26 +14,39 @@ from tools import gogit as g, final_audit
 
 REPORTS = "reports/sync"
 PUBLISHER = "tools/gogit_sync.py"
+AGENTS_ROOT = Path("/root/GitHub-KUZAI-AGENTS/KUZAI-AGENTS")
+AGENTS_BACKUPS = Path("/root/KUZAI-AGENTS-backups/gogit")
+AGENTS_REMOTES = {prefix + owner + "/KUZAI-AGENTS" + suffix
+                  for prefix in ("https://github.com/", "git@github.com:", "ssh://git@github.com/")
+                  for owner in ("Kusanagi8200", "kusanagi8200") for suffix in ("", ".git")}
 METRICS = {"LOCAL_REMOTE_SYNC_PREPUBLICATION": 1, "BACKUP_INTEGRITY": 1,
            "TRAINING_STARTED": 0, "V87_STARTED": 0}
 
 
-def build_receipt(source, technical_step, technical_digest, publisher_digest):
+def build_receipt(source, technical_step, technical_digest, publisher_digest, agents_commit=None):
     g.require(type(source) is str and g.HEX40.fullmatch(source), "INVALID_SOURCE_COMMIT")
     g.require(technical_step in g.NEXT_ACTIONS, "INVALID_TECHNICAL_STEP")
     g.require(all(type(v) is str and g.HEX64.fullmatch(v)
                   for v in (technical_digest, publisher_digest)), "INVALID_RECEIPT_HASH")
-    return {"schema_version": 1, "project": "KUZAI-TRAIN",
+    receipt = {"schema_version": 1, "project": "KUZAI-TRAIN",
             "step_id": "KUZAI-TRAIN-SYNC-" + source.upper(),
             "source_commit": source, "technical_step_id": technical_step,
             "technical_report_sha256": technical_digest, "publisher_sha256": publisher_digest,
             "metrics": dict(METRICS)}
+    if agents_commit is not None:
+        g.require(type(agents_commit) is str and g.HEX40.fullmatch(agents_commit), "INVALID_AGENTS_SOURCE_COMMIT")
+        receipt["schema_version"] = 2
+        receipt["agents_source_commit"] = agents_commit
+        receipt["metrics"].update({"AGENTS_LOCAL_REMOTE_SYNC_PREPUBLICATION": 1,
+                                   "AGENTS_BACKUP_INTEGRITY": 1})
+    return receipt
 
 
 def validate_receipt(receipt):
     g.require(type(receipt) is dict, "INVALID_RECEIPT")
     expected = build_receipt(receipt["source_commit"], receipt["technical_step_id"],
-                             receipt["technical_report_sha256"], receipt["publisher_sha256"])
+                             receipt["technical_report_sha256"], receipt["publisher_sha256"],
+                             receipt.get("agents_source_commit"))
     g.require(type(receipt["schema_version"]) is int and receipt == expected
               and all(type(v) is int for v in receipt["metrics"].values()), "INVALID_RECEIPT")
     return expected
@@ -41,13 +54,17 @@ def validate_receipt(receipt):
 
 def render(receipt):
     validate_receipt(receipt)
-    return ("\n".join([g.MARKER, "STEP_ID=" + receipt["step_id"],
+    lines = [g.MARKER, "STEP_ID=" + receipt["step_id"],
                        "SOURCE_COMMIT=" + receipt["source_commit"],
                        "TECHNICAL_STEP_ID=" + receipt["technical_step_id"],
                        "TECHNICAL_REPORT_SHA256=" + receipt["technical_report_sha256"],
                        "PUBLISHER_SHA256=" + receipt["publisher_sha256"],
                        "SYNC_STATUS=PASS", "REMOTE_SYNC_PREPUBLICATION=PASS",
-                       "BACKUP_INTEGRITY=PASS", "TRAINING_STARTED=0", "V87_STARTED=0"]) + "\n").encode()
+                       "BACKUP_INTEGRITY=PASS", "TRAINING_STARTED=0", "V87_STARTED=0"]
+    if receipt["schema_version"] == 2:
+        lines += ["AGENTS_SOURCE_COMMIT=" + receipt["agents_source_commit"],
+                  "AGENTS_REMOTE_SYNC_PREPUBLICATION=PASS", "AGENTS_BACKUP_INTEGRITY=PASS"]
+    return ("\n".join(lines) + "\n").encode()
 
 
 def receipt_paths(root, receipt):
@@ -85,10 +102,11 @@ def file_digest(path):
     return digest.hexdigest()
 
 
-def backup_repository(root, source):
-    g.ensure_path(g.BACKUPS)
-    g.BACKUPS.mkdir(parents=True, exist_ok=True, mode=0o700)
-    folder = Path(tempfile.mkdtemp(prefix=g.timestamp() + "-sync-", dir=g.BACKUPS))
+def backup_repository(root, source, backup_root=None):
+    backup_root = g.BACKUPS if backup_root is None else backup_root
+    g.ensure_path(backup_root)
+    backup_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+    folder = Path(tempfile.mkdtemp(prefix=g.timestamp() + "-sync-", dir=backup_root))
     bundle = folder / "repo.bundle"
     g.git(root, "bundle", "create", str(bundle), "--all")
     g.git(root, "bundle", "verify", str(bundle))
@@ -110,7 +128,20 @@ def current_technical(root, source):
     return report["step_id"], g.sha256(raw)
 
 
-def publish(root, expected):
+def agents_synchronized(expected):
+    g.require(type(expected) is str and g.HEX40.fullmatch(expected), "INVALID_AGENTS_SOURCE_COMMIT")
+    g.ensure_path(AGENTS_ROOT)
+    source = g.clean_repo(AGENTS_ROOT)
+    g.require(source == expected, "EXPECTED_AGENTS_SOURCE_MISMATCH")
+    g.require(g.git(AGENTS_ROOT, "remote", "get-url", "--all", "origin") in AGENTS_REMOTES
+              and g.git(AGENTS_ROOT, "remote", "get-url", "--push", "--all", "origin") in AGENTS_REMOTES,
+              "WRONG_AGENTS_REMOTE")
+    g.require(g.git(AGENTS_ROOT, "ls-remote", "--exit-code", "origin", "refs/heads/main")
+              == source + "\trefs/heads/main", "AGENTS_REMOTE_NOT_SYNCHRONIZED")
+    return source
+
+
+def publish(root, expected, agents_expected=None):
     g.require_fhc2()
     g.ensure_path(root)
     g.require(root == g.FHC2_ROOT, "WRONG_CHECKOUT_PATH")
@@ -124,14 +155,19 @@ def publish(root, expected):
     with lock.open("a") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         g.require(g.synchronized(root) == expected, "SOURCE_CHANGED")
+        if agents_expected is not None:
+            agents_synchronized(agents_expected)
         step, digest = current_technical(root, expected)
         path = root / PUBLISHER
         g.require(g.git(root, "hash-object", "--no-filters", "--", PUBLISHER)
                   == g.git(root, "rev-parse", "HEAD:" + PUBLISHER), "PUBLISHER_NOT_COMMITTED")
-        receipt = build_receipt(expected, step, digest, g.sha256(g.read_safe(path)))
+        receipt = build_receipt(expected, step, digest, g.sha256(g.read_safe(path)), agents_expected)
         g.require(not any(p.exists() for p in receipt_paths(root, receipt)[:2]),
                   "HISTORY_ALREADY_EXISTS")
         backup = backup_repository(root, expected)
+        if agents_expected is not None:
+            backup_repository(AGENTS_ROOT, agents_expected, AGENTS_BACKUPS)
+            agents_synchronized(agents_expected)
         g.require(g.synchronized(root) == expected, "SOURCE_CHANGED")
         paths = store(root, receipt, backup)
         g.git(root, "add", "--", *paths)
@@ -147,20 +183,27 @@ def publish(root, expected):
                                committed).splitlines()) == paths, "UNEXPECTED_RECEIPT_COMMIT")
         g.require(g.git(root, "ls-remote", "--exit-code", "origin", "refs/heads/main")
                   == expected + "\trefs/heads/main", "REMOTE_MOVED_BEFORE_PUSH")
+        if agents_expected is not None:
+            agents_synchronized(agents_expected)
         g.git(root, "push", "origin", "HEAD:refs/heads/main")
         g.require(g.synchronized(root) == committed, "POST_PUSH_VERIFICATION_FAILED")
+        if agents_expected is not None:
+            agents_synchronized(agents_expected)
         return receipt, committed
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected", required=True, help="exact already-synchronized main commit")
+    parser.add_argument("--agents-expected", help="exact already-synchronized KUZAI-AGENTS main commit")
     parser.add_argument("--publish", action="store_true", required=True)
     args = parser.parse_args()
     try:
-        receipt, commit = publish(ROOT, args.expected)
+        receipt, commit = publish(ROOT, args.expected, args.agents_expected)
         print(render(receipt).decode(), end="")
         print("PUBLICATION_STATUS=PASS\nREMOTE_SYNC=PASS\nRECEIPT_COMMIT=" + commit)
+        if args.agents_expected is not None:
+            print("AGENTS_REMOTE_SYNC=PASS")
         return 0
     except Exception as error:
         print(g.MARKER)

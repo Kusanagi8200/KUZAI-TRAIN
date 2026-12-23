@@ -40,4 +40,4 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: GOGIT CPU-only technical tests
-        run: python3.12 -B tools/gogit_ci.py --agents-binding
+        run: python3.12 -B tools/gogit_ci.py --group-sync
