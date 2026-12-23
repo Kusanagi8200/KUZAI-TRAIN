@@ -1,0 +1,18 @@
+{
+  "agents_source_commit": "4eafe2904dc8fa51d0258ea0ebda563163a5b4f5",
+  "metrics": {
+    "AGENTS_BACKUP_INTEGRITY": 1,
+    "AGENTS_LOCAL_REMOTE_SYNC_PREPUBLICATION": 1,
+    "BACKUP_INTEGRITY": 1,
+    "LOCAL_REMOTE_SYNC_PREPUBLICATION": 1,
+    "TRAINING_STARTED": 0,
+    "V87_STARTED": 0
+  },
+  "project": "KUZAI-TRAIN",
+  "publisher_sha256": "01862a5e5c716ff5c3312350ab0b6d0fe92b548ac033b18e8a37643cd11edcaf",
+  "schema_version": 2,
+  "source_commit": "109957238aa5c1e3a2eacfaf2c5932dbedadf874",
+  "step_id": "KUZAI-TRAIN-SYNC-109957238AA5C1E3A2EACFAF2C5932DBEDADF874",
+  "technical_report_sha256": "ec37abd22165458637a429b7005f2cbbd89567ce7d2d64694a6c1df578663e1a",
+  "technical_step_id": "KUZAI-TRAIN-05C-01-GROUP-SYNC-RECEIPT-001"
+}
