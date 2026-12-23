@@ -82,4 +82,12 @@ The final audit checks the five historical reports (01A-01E), exact source-commi
 
 The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --training-study` on a GitHub-hosted CPU runner. It verifies accepted STEP 01C and 01F evidence, including historical source hashes, and calculates deterministic memory estimates using the Python standard library. The fixed report includes estimated tensor memory, historical FHC2 capacity and availability, a proposed reserve, and explicit no-training guards. The study does not qualify CUDA or measure GPU memory usage. A successful CI log, source commit, job and canonical SHA-256 must be verified before publishing the immutable study report; no previous report is overwritten. Selection of a baseline is a separate decision.
 
+#### **`STEP 02B / MINI-KUZAI ENGINE AUDIT - CORRECTED SCOPE`**
+
+KUZAI-TRAIN supports the native MINI-KUZAI trainer only. The STEP 02A generic-study reports, source hashes and historical next action are immutable; the third-party model selection proposal is superseded. No historical training authorization can be reused.
+
+The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --mini-kuzai-audit` on GitHub-hosted CPU. It verifies the accepted STEP 02A historical report and original source hashes, the pinned reviewed-source metadata manifest and the complete fixed regression and guard fixture suite. The 20 upstream file SHA-256 and Git blob identities were checked during source review; CI verifies the committed evidence digest and does not fetch/import or rerun MINI-KUZAI. Report metrics explicitly distinguish historical observations from current execution. No corpus, tokenizer data, checkpoint, BLIND, GPU, ML dependencies, model download, service restart, training or V87 start.
+
+The distinct `KUZAI-TRAIN-02B-MINI-KUZAI-ENGINE-AUDIT-001` report must be accepted only after successful hosted run, job, exact source and canonical GOGIT SHA-256 verification. Report-only publication preserves prior immutable history and uses a verified backup of latest. The next action is `REVIEW_MINI_KUZAI_ADAPTER_CONTRACT`; it does not authorize implementation, local runtime changes or a scientific run.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
