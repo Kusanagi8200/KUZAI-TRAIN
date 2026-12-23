@@ -1,0 +1,11 @@
+[Unit]
+Description=KUZAI training telemetry refresh
+
+[Timer]
+OnBootSec=10s
+OnUnitInactiveSec=5s
+AccuracySec=1s
+Unit=kuzai-train-export.service
+
+[Install]
+WantedBy=timers.target
