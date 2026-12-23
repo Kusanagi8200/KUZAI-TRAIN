@@ -20,7 +20,7 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Project scope | Corrected to MINI-KUZAI training support only; third-party baseline selection superseded |
 | Native engine | V62 trainer / V60 model; V81 historical continuation, source audit in STEP 02B |
 | Runtime and hardware qualification | STEP 03 operator-reported FHC2 Python/PyTorch/CUDA/BF16 synthetic qualification; no training |
-| Adapter and execution control | STEP 02C-02 metadata-only contract and synthetic reference validator; production adapter not implemented |
+| Adapter and execution control | STEP 02C-02 metadata-only adapter and STEP 04 synthetic resource/telemetry contracts; production adapter not implemented |
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
 
@@ -79,7 +79,7 @@ The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILIT
 | 01 - Project foundation | Repository, GOGIT, FHC2 inventory and isolated Python environment | Closed - STEP 01F PASS |
 | 02 - Native engine and adapter scope | Preserve historical STEP 02A; audit native MINI-KUZAI engine and define adapter contract | STEP 02B PASS; STEP 02C-02 contract and fixture qualification |
 | 03 - Runtime qualification | Separately approved read-only check of existing MINI-KUZAI venv, CUDA/BF16, resources and storage | Planned |
-| 04 - Adapter qualification | Synthetic fixtures for authorization, entry-point gating, admission, telemetry and artifact identity | Planned |
+| 04 - Adapter qualification | Metadata-only resource and telemetry fixtures; authorization, artifact identity and entry-point interface remain synthetic | CPU CI qualification |
 | 05 - Ecosystem integration | Isolated read-only KUZAI-AGENTS / KUZAI-MONITOR telemetry | Planned |
 | 06 - Authorized execution | Only under a new explicit MINI-KUZAI scientific protocol and authorization | Not authorized |
 
@@ -117,5 +117,9 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 #### **`STEP 03 - FHC2 RUNTIME QUALIFICATION`**
 
 [Runtime qualification and limits](docs/steps/STEP-03-FHC2-RUNTIME-QUALIFICATION.md). Operator-reported sync, inventory, native PyTorch and synthetic CUDA/BF16 checks passed. CI validates the evidence, not the live host. No model or checkpoint loaded; no training or V87 started. Next: review resource admission and telemetry design.
+
+#### **`STEP 04 - RESOURCE AND TELEMETRY CONTRACT`**
+
+[Resource and telemetry design](docs/steps/STEP-04-RESOURCE-TELEMETRY-CONTRACT.md) adds fail-closed synthetic capacity, lock-state, contention and bounded progress review. The lock and GPU reservation are design only, no live telemetry or execution. Next: review the read-only ecosystem integration.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
