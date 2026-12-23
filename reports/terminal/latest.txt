@@ -1,20 +1,92 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T15:59:04Z
-SOURCE_COMMIT=23cdd44ab94173e89016df52fefd22cb50b6bbb8
+TIMESTAMP_UTC=2026-12-23T16:02:38Z
+SOURCE_COMMIT=6e304513b58ad7626bba1254bf79c675c8cd792b
 
 
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-TRAIN-05K-02B
-MANIFEST_SCHEMA=PASS
-SUMMARY_SCHEMA=PASS
-METRICS_SCHEMA=PASS
-TRAIN_STEP_EVENTS=136
-VALIDATION_EVENTS=9
-HISTORICAL_RUN_STOPPED=1
-HISTORICAL_LOCK_ABSENT=1
-NATIVE_METRICS_COMPATIBILITY=PASS
+STEP_ID=KUZAI-TRAIN-05K-03A
+=== EXISTING TRAIN MODULES ===
+tests/test_adapter_contract.py
+tests/test_ci.py
+tests/test_ecosystem_binding_audit.py
+tests/test_ecosystem_projection.py
+tests/test_final_audit.py
+tests/test_gogit.py
+tests/test_integration_qualification.py
+tests/test_inventory.py
+tests/test_mini_kuzai_audit.py
+tests/test_python_env.py
+tests/test_resource_telemetry.py
+tests/test_runtime_qualification.py
+tests/test_sync_receipt.py
+tests/test_training_study.py
+tools/adapter_contract.py
+tools/adapter_contract_audit.py
+tools/ecosystem_binding_audit.py
+tools/ecosystem_projection.py
+tools/ecosystem_projection_audit.py
+tools/final_audit.py
+tools/gogit.py
+tools/gogit_ci.py
+tools/gogit_sync.py
+tools/group_sync_audit.py
+tools/integration_qualification.py
+tools/inventory.py
+tools/mini_kuzai_audit.py
+tools/python_env.py
+tools/resource_telemetry.py
+tools/resource_telemetry_audit.py
+tools/runtime_qualification.py
+tools/sync_receipt_audit.py
+tools/training_study.py
+=== EXISTING MONITOR MODULES ===
+config/kuzai-monitor-export.service
+config/kuzai-monitor-export.timer
+core/agent_telemetry.py
+core/flow_monitor.py
+core/system_telemetry.py
+monitor/agent_metrics.php
+monitor/agent_render.js
+reports/assistant-results/history/KUZAI-AGENTS-06B-RUNTIME-TELEMETRY-001.json
+reports/assistant-results/history/KUZAI-AGENTS-06B-RUNTIME-TELEMETRY-001.txt
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-FINAL-001.json
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-FINAL-001.txt
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-FINAL-002.json
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-FINAL-002.txt
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-INVENTORY-002.json
+reports/assistant-results/history/KUZAI-AGENTS-09B-MONITOR-INVENTORY-002.txt
+tests/test_ci_status_export.py
+tests/test_ci_status_monitor_gogit.py
+tests/test_flow_monitor.py
+tests/test_gogit_telemetry.py
+tests/test_monitor_export.py
+tests/test_monitor_inventory_contract.py
+tests/test_monitor_layout.py
+tests/test_monitor_patch.py
+tests/test_monitor_semantics.py
+tests/test_monitor_wal.py
+tests/test_scientific_export.py
+tests/test_scientific_monitor.py
+tools/export_ci_status.py
+tools/export_gogit_monitor.py
+tools/export_kuzai_train_status.py
+tools/export_mini_kuzai_v86.py
+tools/export_public_audit.py
+tools/export_scientific_history.py
+tools/install_monitor.sh
+tools/monitor_export.py
+tools/monitor_layout.py
+tools/monitor_patch.py
+tools/public-audits/agent_runtime_telemetry.py
+tools/public-audits/monitor_final.py
+tools/public-audits/monitor_inventory.py
+=== EXISTING RESOURCE FUNCTIONS ===
+tools/ecosystem_projection.py:51:def validate_snapshot(data):
+tools/gogit.py:346:def replace_atomic(path, data):
+tools/resource_telemetry.py:44:def review_resource(snapshot, policy, *, now):
+tools/resource_telemetry.py:97:def project_telemetry(previous, current, budget, *, now):
+STEP_STATUS=PASS
 TRAINING_STARTED=0
 V87_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=IMPLEMENT_LIVE_COLLECTOR
+NEXT_ACTION=BUILD_NATIVE_METRICS_COLLECTOR
