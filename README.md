@@ -184,4 +184,8 @@ Historical qualification data must not be presented as live training
 state. STEP 06 remains gated. No training, BLIND access or V87 start
 is authorized.
 
+#### **`LOCAL REPOSITORY SYNCHRONIZATION - FHC2`**
+
+The operator command `majkuznetwork` (`/usr/local/bin/majkuznetwork`) synchronizes ten configured local Git checkouts using fast-forward-only pulls, skipping dirty worktrees and verifying remote heads. Timestamped private backups are checked with SHA-256 before updates. It does not push, deploy to the VPS, restart services or authorize training. On 2026-12-23 its process umask was corrected to `022` to preserve web-file readability; backup directories remain private (0700). Syntax and backup integrity passed; web-file permissions during a subsequent changed-file pull remain to be verified. This Bash command is distinct from the documentary [MAJ-THEKUZNETWORK](MAJ-THEKUZNETWORK.md) procedure and from GOGIT-LITE report publication.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
