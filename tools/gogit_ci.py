@@ -41,7 +41,7 @@ def run(root, step=g.STEP_E):
     data = environment(os.environ, source, bool(list(Path("/dev").glob("nvidia*"))) or
                        Path("/dev/kfd").exists(), tuple(sys.version_info[:3]))
     g.require(step in g.CI_STEPS, "INVALID_CI_STEP")
-    previous = g.historical_step(root, {g.STEP_E: g.STEP_D, g.STEP_F_CI: g.STEP_E, g.STEP_02A: g.STEP_F, g.STEP_02B: g.STEP_02A, g.STEP_02C: g.STEP_02B}[step])
+    previous = g.historical_step(root, {g.STEP_E: g.STEP_D, g.STEP_F_CI: g.STEP_E, g.STEP_02A: g.STEP_F, g.STEP_02B: g.STEP_02A, g.STEP_02C: g.STEP_02B, g.STEP_03: g.STEP_02C}[step])
     g.git(root, "merge-base", "--is-ancestor", previous["source_commit"], source)
     study_data = None
     if step == g.STEP_02A:
@@ -53,6 +53,9 @@ def run(root, step=g.STEP_E):
     elif step == g.STEP_02C:
         from tools import adapter_contract_audit
         study_data = adapter_contract_audit.collect(root, source)
+    elif step == g.STEP_03:
+        from tools import runtime_qualification
+        study_data = runtime_qualification.collect(root, source)
     hashes, count, failed = g.selftest(root, step)
     g.require(g.git(root, "rev-parse", "HEAD") == source and
               not g.git(root, "status", "--porcelain"), "SOURCE_CHANGED")
@@ -66,8 +69,9 @@ def main():
     mode.add_argument("--training-study", action="store_true")
     mode.add_argument("--mini-kuzai-audit", action="store_true")
     mode.add_argument("--adapter-contract", action="store_true")
+    mode.add_argument("--runtime-qualification", action="store_true")
     args = parser.parse_args()
-    step = (g.STEP_02C if args.adapter_contract else g.STEP_02B if args.mini_kuzai_audit
+    step = (g.STEP_03 if args.runtime_qualification else g.STEP_02C if args.adapter_contract else g.STEP_02B if args.mini_kuzai_audit
             else g.STEP_02A if args.training_study
             else g.STEP_F_CI if args.final_proof else g.STEP_E)
     try:

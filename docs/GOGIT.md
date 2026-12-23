@@ -96,4 +96,8 @@ The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --adapter-contrac
 
 Publish distinct `KUZAI-TRAIN-02C-02-ADAPTER-CONTRACT-001` only after successful hosted run, job, exact source and canonical GOGIT SHA-256 verification. Report-only publication preserves prior immutable history and uses a verified latest backup. `REVIEW_READONLY_FHC2_RUNTIME_INVENTORY` requires separate approval before local probes; no Mini-Kuzai writes, trainer invocation, real permit, data/checkpoint/BLIND access, package installation, training, service restart or V87 start.
 
+#### **`STEP 03 / FHC2 RUNTIME QUALIFICATION`**
+
+GitHub-hosted CPU CI validates the bounded operator-reported STEP 03A-03D observations, the STEP 02C immutable history and source hashes, and the full regression suite. It does not connect to FHC2, rerun CUDA, or independently measure live resources. The distinct STEP 03 report describes only a small synthetic GPU probe reported by the operator. Publish after successful hosted run, exact source and canonical GOGIT digest verification, preserving immutable history and the previous latest pair. No scientific execution or V87 authorization is granted.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
