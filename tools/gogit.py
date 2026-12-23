@@ -35,7 +35,8 @@ STEP_02C = "KUZAI-TRAIN-02C-02-ADAPTER-CONTRACT-001"
 STEP_03 = "KUZAI-TRAIN-03-RUNTIME-QUALIFICATION-001"
 STEP_04 = "KUZAI-TRAIN-04-RESOURCE-TELEMETRY-CONTRACT-001"
 STEP_04B = "KUZAI-TRAIN-04B-SYNC-RECEIPT-001"
-CI_STEPS = (STEP_E, STEP_F_CI, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B)
+STEP_05A = "KUZAI-TRAIN-05A-ECOSYSTEM-PROJECTION-001"
+CI_STEPS = (STEP_E, STEP_F_CI, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A)
 MARKER = "##### SECTION RESULTS FOR ASSISTANT ######"
 NEXT = "KUZAI-TRAIN-01B-LOCAL-INITIALIZATION"
 NEXT_B = "KUZAI-TRAIN-01C-READONLY-INVENTORY"
@@ -49,6 +50,7 @@ NEXT_02C = "REVIEW_READONLY_FHC2_RUNTIME_INVENTORY"
 NEXT_03 = "REVIEW_RESOURCE_ADMISSION_AND_TELEMETRY_DESIGN"
 NEXT_04 = "REVIEW_READONLY_ECOSYSTEM_INTEGRATION"
 NEXT_04B = "REVIEW_READONLY_ECOSYSTEM_INTEGRATION"
+NEXT_05A = "REVIEW_KUZAI_AGENTS_READONLY_BINDING"
 FHC2_ROOT = Path("/root/GitHub-KUZAI-TRAIN/KUZAI-TRAIN")
 B_CHECKS = ("HOST_PASS", "ROOT_PASS", "CHECKOUT_PATH_PASS", "REMOTE_SYNC_PRECHECK",
             "WORKTREE_CLEAN_PRECHECK", "PREVIOUS_GOGIT_PASS", "GIT_IDENTITY_PASS")
@@ -89,11 +91,19 @@ SYNC_RECEIPT_INPUTS = RESOURCE_TELEMETRY_INPUTS + ("tools/gogit_sync.py", "tools
                                   "tests/test_sync_receipt.py", "docs/steps/STEP-04B-SYNC-RECEIPTS.md",
                                   f"reports/assistant-results/history/{STEP_04}.json",
                                   f"reports/assistant-results/history/{STEP_04}.txt")
+ECOSYSTEM_INPUTS = SYNC_RECEIPT_INPUTS + ("tools/ecosystem_projection.py", "tools/ecosystem_projection_audit.py",
+                                  "tests/test_ecosystem_projection.py",
+                                  "docs/steps/STEP-05A-ECOSYSTEM-PROJECTION.md",
+                                  "docs/steps/STEP-05A-AGENTS-SOURCE-EVIDENCE.json",
+                                  f"reports/assistant-results/history/{STEP_04B}.json",
+                                  f"reports/assistant-results/history/{STEP_04B}.txt",
+                                  "reports/sync/history/KUZAI-TRAIN-SYNC-F46D7F573FA6AA2F323BDE5544BF5907B0DE2186.json",
+                                  "reports/sync/history/KUZAI-TRAIN-SYNC-F46D7F573FA6AA2F323BDE5544BF5907B0DE2186.txt")
 STEP_INPUTS = {STEP: INPUTS, STEP_B: INPUTS, STEP_C: C_INPUTS, STEP_D: D_INPUTS, STEP_E: E_INPUTS,
-               STEP_F_CI: F_CI_INPUTS, STEP_F: F_INPUTS, STEP_02A: STUDY_INPUTS, STEP_02B: MINI_AUDIT_INPUTS, STEP_02C: ADAPTER_CONTRACT_INPUTS, STEP_03: RUNTIME_INPUTS, STEP_04: RESOURCE_TELEMETRY_INPUTS, STEP_04B: SYNC_RECEIPT_INPUTS}
+               STEP_F_CI: F_CI_INPUTS, STEP_F: F_INPUTS, STEP_02A: STUDY_INPUTS, STEP_02B: MINI_AUDIT_INPUTS, STEP_02C: ADAPTER_CONTRACT_INPUTS, STEP_03: RUNTIME_INPUTS, STEP_04: RESOURCE_TELEMETRY_INPUTS, STEP_04B: SYNC_RECEIPT_INPUTS, STEP_05A: ECOSYSTEM_INPUTS}
 SCOPES = {STEP: "LOCAL_REPOSITORY", STEP_B: "FHC2_LOCAL_INITIALIZATION",
           STEP_C: "FHC2_READONLY_INVENTORY", STEP_D: "FHC2_PYTHON_QUALIFICATION", STEP_F: "FHC2_FOUNDATION_FINAL_AUDIT"}
-NEXT_ACTIONS = {STEP: NEXT, STEP_B: NEXT_B, STEP_C: NEXT_C, STEP_D: NEXT_D, STEP_E: NEXT_E, STEP_F: NEXT_F, STEP_02A: NEXT_02A, STEP_02B: NEXT_02B, STEP_02C: NEXT_02C, STEP_03: NEXT_03, STEP_04: NEXT_04, STEP_04B: NEXT_04B}
+NEXT_ACTIONS = {STEP: NEXT, STEP_B: NEXT_B, STEP_C: NEXT_C, STEP_D: NEXT_D, STEP_E: NEXT_E, STEP_F: NEXT_F, STEP_02A: NEXT_02A, STEP_02B: NEXT_02B, STEP_02C: NEXT_02C, STEP_03: NEXT_03, STEP_04: NEXT_04, STEP_04B: NEXT_04B, STEP_05A: NEXT_05A}
 CI_FLAGS = ("CI_GITHUB_HOSTED_PASS", "CI_LINUX_PASS", "CI_CPU_ONLY_PASS", "CI_REPOSITORY_PASS",
             "CI_SOURCE_MATCH_PASS", "CI_WORKTREE_CLEAN_PASS", "PREVIOUS_GOGIT_PASS")
 CI_FIELDS = CI_FLAGS + ("CI_RUN_ID", "CI_RUN_ATTEMPT", "CI_EVENT_CODE", "CI_PYTHON_MAJOR",
@@ -263,12 +273,15 @@ def build_ci_report(source, hashes, tests_run, tests_failed, data, step=STEP_E, 
     elif step == STEP_04B:
         from tools import sync_receipt_audit
         extra = {**sync_receipt_audit.validate(study_data), "SYNC_RECEIPT_CONTRACT_PASS": int(passed)}
+    elif step == STEP_05A:
+        from tools import ecosystem_projection_audit
+        extra = {**ecosystem_projection_audit.validate(study_data), "ECOSYSTEM_PROJECTION_PASS": int(passed)}
     else:
         require(study_data is None, "UNEXPECTED_STUDY_DATA")
     return {"schema_version": 1, "project": "KUZAI-TRAIN", "step_id": step,
             "step_status": "PASS" if passed else "FAIL", "execution_scope": "GITHUB_ACTIONS_CPU_CI",
             "source_commit": source, "producer_sha256": hashes["tools/gogit_ci.py"],
-            "input_sha256": hashes, "next_action": ({STEP_02A: NEXT_02A, STEP_02B: NEXT_02B, STEP_02C: NEXT_02C, STEP_03: NEXT_03, STEP_04: NEXT_04, STEP_04B: NEXT_04B}.get(step, NEXT_E)) if passed else "REVIEW_CPU_CI_FAILURE",
+            "input_sha256": hashes, "next_action": ({STEP_02A: NEXT_02A, STEP_02B: NEXT_02B, STEP_02C: NEXT_02C, STEP_03: NEXT_03, STEP_04: NEXT_04, STEP_04B: NEXT_04B, STEP_05A: NEXT_05A}.get(step, NEXT_E)) if passed else "REVIEW_CPU_CI_FAILURE",
             "metrics": {**data, **extra, "SELFTEST_RUN": tests_run, "SELFTEST_FAIL": tests_failed,
                         "SELFTEST_PASS": int(passed), "CI_PASS": int(passed), "TRAINING_AUTHORIZED": 0,
                         "TRAINING_STARTED": 0, "BLIND_ACCESS": 0, "MODEL_DOWNLOAD_STARTED": 0,
@@ -364,6 +377,9 @@ def validate_report(report):
         elif step == STEP_04B:
             from tools import sync_receipt_audit
             study_data = {name: report["metrics"].get(name) for name in sync_receipt_audit.METRICS}
+        elif step == STEP_05A:
+            from tools import ecosystem_projection_audit
+            study_data = {name: report["metrics"].get(name) for name in ecosystem_projection_audit.METRICS}
         require(report == build_ci_report(report["source_commit"], report["input_sha256"],
                 report["metrics"]["SELFTEST_RUN"], report["metrics"]["SELFTEST_FAIL"], data, step, study_data),
                 "REPORT_NOT_ALLOWLISTED")
@@ -410,26 +426,28 @@ def store_report(root, report, backup_root):
 def selftest(root, step=STEP):
     hashes = input_hashes(root, step)
     suite = unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_gogit.py")
-    if step in (STEP_C, STEP_D, STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_C, STEP_D, STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_inventory.py")])
-    if step in (STEP_D, STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_D, STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_python_env.py")])
-    if step in (STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_E, STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_ci.py")])
-    if step in (STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_F_CI, STEP_F, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_final_audit.py")])
-    if step in (STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_training_study.py")])
-    if step in (STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_mini_kuzai_audit.py")])
-    if step in (STEP_02C, STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_adapter_contract.py")])
-    if step in (STEP_03, STEP_04, STEP_04B):
+    if step in (STEP_03, STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_runtime_qualification.py")])
-    if step in (STEP_04, STEP_04B):
+    if step in (STEP_04, STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_resource_telemetry.py")])
-    if step == STEP_04B:
+    if step in (STEP_04B, STEP_05A):
         suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_sync_receipt.py")])
+    if step == STEP_05A:
+        suite = unittest.TestSuite([suite, unittest.defaultTestLoader.discover(str(root / "tests"), pattern="test_ecosystem_projection.py")])
     result = unittest.TextTestRunner(stream=io.StringIO()).run(suite)
     require(result.testsRun > 0 and not result.skipped and not result.expectedFailures
             and not result.unexpectedSuccesses, "INVALID_SELFTEST_RESULT")
@@ -443,7 +461,7 @@ def require_fhc2():
 
 
 def historical_step(root, prior_step):
-    require(prior_step in (*STEPS, STEP_E, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B), "INVALID_PREVIOUS_STEP")
+    require(prior_step in (*STEPS, STEP_E, STEP_02A, STEP_02B, STEP_02C, STEP_03, STEP_04, STEP_04B, STEP_05A), "INVALID_PREVIOUS_STEP")
     reports = root / "reports" / "assistant-results"
     history = reports / "history"
     raw = read_safe(history / (prior_step + ".json"))
