@@ -100,4 +100,8 @@ Publish distinct `KUZAI-TRAIN-02C-02-ADAPTER-CONTRACT-001` only after successful
 
 GitHub-hosted CPU CI validates the bounded operator-reported STEP 03A-03D observations, the STEP 02C immutable history and source hashes, and the full regression suite. It does not connect to FHC2, rerun CUDA, or independently measure live resources. The distinct STEP 03 report describes only a small synthetic GPU probe reported by the operator. Publish after successful hosted run, exact source and canonical GOGIT digest verification, preserving immutable history and the previous latest pair. No scientific execution or V87 authorization is granted.
 
+#### **`STEP 04 / RESOURCE AND TELEMETRY CONTRACT`**
+
+GitHub-hosted CPU CI verifies the historical STEP 03 report and its original inputs, and runs all technical regression fixtures plus strict synthetic resource and telemetry reviews. The reference contract does not acquire a lock, allocate a GPU, collect live telemetry, dispatch a stop, load a model, authorize training or change a service. Publish after successful hosted run and canonical report digest verification. Next review the read-only ecosystem integration; live execution remains prohibited.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
