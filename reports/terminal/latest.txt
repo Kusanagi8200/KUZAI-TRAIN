@@ -1,30 +1,21 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2026-12-23T17:19:16Z
-SOURCE_COMMIT=270d8051faa9a2317b81764b120f1d16c4092d6b
-
-
+TIMESTAMP_UTC=2026-12-23T18:19:31Z
+SOURCE_COMMIT=af38a1e802695aa850af863ca9f98fdfe25f5469
 
 ##### SECTION RESULTS FOR ASSISTANT ######
-STEP_ID=KUZAI-TRAIN-05K-09B-EXPORTER-DEPLOYMENT
-BACKUP_PATH=/root/KUZAI-AGENTS-backups/20261223T171834Z-05K-09A-ZCGn1O
-BACKUP_INTEGRITY=PASS
-EXPORTER_INSTALLATION=PASS
-SYSTEMD_VERIFY=PASS
-SYSTEMD_SANDBOX_EXECUTION=PASS
-SNAPSHOT_INTEGRITY=PASS
-SNAPSHOT_PERMISSIONS=PASS
-CONSUMER_READ_ACCESS=PASS
-CONSUMER_WRITE_DENIED=PASS
-TIMER_REFRESH=PASS
-FIRST_SNAPSHOT=1798046349
-SECOND_SNAPSHOT=1798046355
-OBSERVED_STATE=HISTORICAL
-LIVE_TRAINING=0
-LLAMA_PID_UNCHANGED=1
-AGENTS_PID_UNCHANGED=1
-PRODUCTION_DEPLOYMENT=1
+STEP_ID=KUZAI-TRAIN-05K-10A-RECOVERY
+TASK={"task_id": "eb6ac6a9d10a430d82294e389288e13b", "agent_id": "KUZ-MINI", "status": "success", "created_ms": 1798049920990, "batch_id": "b8de82c2c5ca49588f09d10a943074c0"}
+REQUEST={"turn": 1, "status": "ok", "finish_reason": "tool_calls", "error_code": null, "elapsed_ms": 687}
+REQUEST={"turn": 2, "status": "ok", "finish_reason": "stop", "error_code": null, "elapsed_ms": 392}
+TOOL={"tool_name": "get_kuzai_train_live", "status": "accepted"}
+TASK={"task_id": "4c9d080e257d410699bd7721c76bb935", "agent_id": "KUZ-MINI", "status": "success", "created_ms": 1798039885367, "batch_id": "0c871310222b467e88a45e8557afa299"}
+REQUEST={"turn": 1, "status": "ok", "finish_reason": "tool_calls", "error_code": null, "elapsed_ms": 474}
+REQUEST={"turn": 2, "status": "ok", "finish_reason": "stop", "error_code": null, "elapsed_ms": 399}
+TOOL={"tool_name": "get_kuzai_train_status", "status": "accepted"}
+TASK={"task_id": "8011d6b8680e4fba91614a724ae5e490", "agent_id": "KUZ-MINI", "status": "success", "created_ms": 1798039884441, "batch_id": "7f53b955d01f4980bb68c5a113008f42"}
+REQUEST={"turn": 1, "status": "ok", "finish_reason": "tool_calls", "error_code": null, "elapsed_ms": 479}
+REQUEST={"turn": 2, "status": "ok", "finish_reason": "stop", "error_code": null, "elapsed_ms": 398}
+TOOL={"tool_name": "get_kuzai_train_status", "status": "accepted"}
 TRAINING_STARTED=0
-BLIND_ACCESS=0
 V87_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=DEPLOY_AGENTS_AND_MONITOR
+NEXT_ACTION=RESOLVE_RUNTIME_AUDIT
