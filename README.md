@@ -22,7 +22,7 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Runtime and hardware qualification | STEP 03 operator-reported FHC2 Python/PyTorch/CUDA/BF16 synthetic qualification; no training |
 | Adapter and execution control | STEP 02C-02 metadata-only adapter and STEP 04 synthetic resource/telemetry contracts; production adapter not implemented |
 | Ecosystem integration | STEP 05J deployed and qualified; 104 CPU tests; historical consultation only |
-| Live training supervision | STEP 05K pending |
+| Live training supervision | STEP 05K installed; operational qualification with reservations |
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
 
@@ -82,7 +82,7 @@ The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILIT
 | 02 - Native engine and adapter scope | Preserve historical STEP 02A; audit native MINI-KUZAI engine and define adapter contract | STEP 02B PASS; STEP 02C-02 contract and fixture qualification |
 | 03 - Runtime qualification | Separately approved read-only check of existing MINI-KUZAI venv, CUDA/BF16, resources and storage | Qualified |
 | 04 - Adapter qualification | Metadata-only resource and telemetry fixtures; authorization, artifact identity and entry-point interface remain synthetic | CPU CI qualification |
-| 05 - Ecosystem integration | Historical consultation and live training supervision | STEP 05J PASS; STEP 05K pending |
+| 05 - Ecosystem integration | Historical consultation and live training supervision | STEP 05J PASS; STEP 05K installation closed with reservations |
 | 06 - Authorized execution | Only under a new explicit MINI-KUZAI scientific protocol and authorization | Not authorized |
 
 #### **`RELATION TO MINI-KUZAI`**
@@ -157,10 +157,28 @@ isolated KUZ-MINI profile and KUZAI-MONITOR.
 
 #### **`STEP 05K - LIVE TRAINING SUPERVISION`**
 
-Pending implementation and qualification of native trainer progress
-collection, protected live snapshots, resource monitoring and PHP
-dashboard integration. Synthetic fixtures must qualify the pipeline
-before any separately authorized scientific training.
+The STEP 05K technical installation is closed with documented
+qualification reservations.
+
+- Read-only training telemetry exporter deployed on FHC2.
+- Protected snapshots and periodic refresh qualified.
+- KUZ-MINI training telemetry tool successfully invoked through two LLM requests.
+- KUZAI-MONITOR PHP integration and historical display qualified.
+- Monitoring interface includes collapsible panels and permanent live generation.
+- No training execution or scientific result is claimed.
+
+Remaining qualification reservations:
+
+- Exact LLM response conformity was not confirmed by the final runtime audit.
+- Dynamic training graphs must be validated during the next authorized training.
+- The exporter currently targets v62-margin-001; explicit binding to the next authorized run is required before execution.
+- STEP 06 and production training execution remain unauthorized.
+
+Qualification evidence:
+
+- [Agent runtime audit](https://github.com/Kusanagi8200/KUZAI-TRAIN/blob/5f24eed53b5b5113dc6b1500f471968f7862d082/reports/terminal/latest.txt)
+- [Agent deployment](https://github.com/Kusanagi8200/KUZAI-AGENTS/blob/839b76a70d7a92a4eb2368349e7c660bff8426b9/reports/terminal/latest.txt)
+- [Monitor preflight](https://github.com/Kusanagi8200/KUZAI-MONITOR/blob/48b5c0587eac3e1d21a8510014224d818a8674d8/reports/terminal/latest.txt)
 
 Historical qualification data must not be presented as live training
 state. STEP 06 remains gated. No training, BLIND access or V87 start
