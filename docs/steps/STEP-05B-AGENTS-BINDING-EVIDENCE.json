@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "evidence_scope": "PUBLIC_GITHUB_CPU_CI_AND_SOURCE_REVIEW",
+  "repository": "Kusanagi8200/KUZAI-AGENTS",
+  "source_commit": "4eafe2904dc8fa51d0258ea0ebda563163a5b4f5",
+  "run_id": 51357185147,
+  "job_id": 158667677994,
+  "run_attempt": 1,
+  "test_count": 182,
+  "test_fail": 0,
+  "pr_number": 82,
+  "pr_head": "52c259ae1d55c0e0e3a4c753f7af32ac1bef0ea2",
+  "pr_cpu_run_id": 51356943733,
+  "pr_provenance_run_id": 51356943726,
+  "snapshot_sha256": "e00d506059467a1ee8b7cfaa7cd42304362cbbd2a72f2c9525d27e561286bde9",
+  "sources": [
+    {
+      "git_blob": "4db30712e7dabb3f88e35a7c51dc8d32af504128",
+      "path": "core/agent_engine.py",
+      "sha256": "f15b8ca283f02c34d193b1d060c424676650e4e54ef785975dc24ea02bcd6eeb",
+      "size": 24917
+    },
+    {
+      "git_blob": "0ed0ec05313cfe09e51373ffd166b5b521b3ea57",
+      "path": "core/agent_telemetry.py",
+      "sha256": "9472518f57b075d31608fd0906b2861f73ada40016f5798047a7330c21897417",
+      "size": 6658
+    },
+    {
+      "git_blob": "0467760cc56388778a38605fb749e4e434a6ff8d",
+      "path": "docs/STEP-05B-KUZAI-TRAIN-BINDING.md",
+      "sha256": "f71aff7c3c8646efe5a697908c554cd06ec2260606ab105d1fb3eb25670101ae",
+      "size": 1753
+    },
+    {
+      "git_blob": "65217327c880ecac14f8394800bc015d24125f70",
+      "path": "monitor/agent_metrics.php",
+      "sha256": "72160ffd019c4285a8162fc3913fd51cd2d7fcc222594da368f064d6be49ec84",
+      "size": 4779
+    },
+    {
+      "git_blob": "156ce272b7ebd31c6fd8512c0005412f39ccd48f",
+      "path": "monitor/agent_render.js",
+      "sha256": "0e02b65ccbe5e3ee9916e26a1a50a36089e602adee79e2417bb9e62beb245efa",
+      "size": 3097
+    },
+    {
+      "git_blob": "5a87d6e61f15a06d6ac2ad124fc20e61504f74bc",
+      "path": "README.md",
+      "sha256": "6335135dbde631bfbfbf4f86bcfe4c9b38a92cdd2531524beeeedc000d041fa1",
+      "size": 25576
+    },
+    {
+      "git_blob": "63be48a02aadbc5e3bd81ff10f4f7c75e58cd5ab",
+      "path": "tests/fixtures/kuzai_train/contract.json",
+      "sha256": "9a460088ac85718d55d28bbe1a37ff923fb8fb8acc8a7ab506ff017644998b84",
+      "size": 6774
+    },
+    {
+      "git_blob": "1b7f891f28fda0609cf1abbc70e1718956bb36e5",
+      "path": "tests/fixtures/kuzai_train/projection.json",
+      "sha256": "1089bfd1716811b613ff69ffc3778c3e7c39089c934ec79467be757df88680e3",
+      "size": 8665
+    },
+    {
+      "git_blob": "96e798cae469bcd738a965e479d7184d45bddc19",
+      "path": "tests/fixtures/kuzai_train/receipt.json",
+      "sha256": "14f4bdfd19c6059328819e18c380867830d0198527d8112c652e84f4e82af073",
+      "size": 575
+    },
+    {
+      "git_blob": "b6ce88d1dea4fc3c37157068e367207aca1c1a38",
+      "path": "tests/fixtures/kuzai_train/runtime.json",
+      "sha256": "2ceda03b46249811711657c62308a4d289333600173e3fcc9365c28f9aa0903e",
+      "size": 6671
+    },
+    {
+      "git_blob": "9650ca31317cb779c90d5150209b27f0dbaa29cb",
+      "path": "tests/fixtures/kuzai_train/sync_qualification.json",
+      "sha256": "febb9368638b2fed37b4caae80055dd36f0c1c165e1c4f84ceec674b8550a53b",
+      "size": 7368
+    },
+    {
+      "git_blob": "e02417492bb26d4e3de9c00caa94b160161a7859",
+      "path": "tests/test_kuzai_train_status.py",
+      "sha256": "2051dfa316ae99bcbdc781e2ab99f0ae9a91b4cd33bf4aeec083dded837eeb51",
+      "size": 6072
+    },
+    {
+      "git_blob": "64d4b53f840949444ab8a76277877a2c6e03173c",
+      "path": "tools/export_kuzai_train_status.py",
+      "sha256": "e505bc037caf74e44b908bc72b0c5e1ba11c7dde12c01c966cbe1af4b1e7821a",
+      "size": 7377
+    },
+    {
+      "git_blob": "dddf97581b1aebd1ce4015109c6a5cef095c7d89",
+      "path": "tools/monitor_export.py",
+      "sha256": "0e692a358ca7844001c4d2b71ec074394dd1da73dbb868a20d1a8a0764cd5ae4",
+      "size": 2965
+    },
+    {
+      "git_blob": "e1a6d52506e010500360793ca0d88a7224ff90d6",
+      "path": "tools/public-audits/cross_profile_runtime.py",
+      "sha256": "d5f0ff4d722807593f3eef6a60ab224a25c59e85356719d5742d4bfc6281a977",
+      "size": 10545
+    }
+  ]
+}

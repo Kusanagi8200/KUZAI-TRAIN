@@ -112,4 +112,8 @@ The [sync receipt contract](steps/STEP-04B-SYNC-RECEIPTS.md) adds an explicitly 
 
 Hosted CPU CI verifies the pinned KUZAI-AGENTS source review manifest, STEP 03-04B historical reports and the actual immutable FHC2 sync receipt publication evidence, then qualifies the bounded historical JSON projection and regression fixtures. It does not run KUZAI-AGENTS, contact FHC2, measure live resources, authorize training or modify monitor/services. Next review the separate read-only consumer binding. V87 remains prohibited.
 
+#### **`STEP 05B / READ-ONLY AGENTS BINDING`**
+
+Hosted CPU CI validates the externally reviewed KUZAI-AGENTS PR #82 successful CPU/source evidence, immutable STEP 05A source hashes and regression fixtures. The isolated KUZ-MINI tool and Monitor consultation metadata are qualified in the upstream repository only, not deployed. The report grants no runtime, service, training or V87 authority.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
