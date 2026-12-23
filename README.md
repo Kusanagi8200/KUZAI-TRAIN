@@ -20,7 +20,7 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Project scope | Corrected to MINI-KUZAI training support only; third-party baseline selection superseded |
 | Native engine | V62 trainer / V60 model; V81 historical continuation, source audit in STEP 02B |
 | Runtime and hardware qualification | Historical FHC2 inventory and dedicated Python venv verified; live native ML/CUDA runtime not requalified |
-| Adapter and execution control | Not implemented; interface review pending |
+| Adapter and execution control | STEP 02C-02 metadata-only contract and synthetic reference validator; production adapter not implemented |
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
 
@@ -68,12 +68,16 @@ The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILIT
 
 [Source audit and revised integration boundary](docs/steps/STEP-02B-MINI-KUZAI-ENGINE-AUDIT.md) and [pinned metadata evidence](docs/steps/STEP-02B-MINI-KUZAI-SOURCE-EVIDENCE.json). The native V62 trainer operates the V60 model (1,184,512 parameters, vocabulary 1,024, context 2,048), and V81 historically resumed and closed its bounded training window. V86 verified controlled preparation parity on hosted CPU, not training. The audit reads source and public aggregates only, with no scientific execution or local runtime claim.
 
+#### **`STEP 02C-02 - ADAPTER CONTRACT`**
+
+[Metadata-only interface and synthetic qualification](docs/steps/STEP-02C-02-MINI-KUZAI-ADAPTER-CONTRACT.md) define exact request, authorization-reference, receipt, resource and checkpoint identity boundaries. The reference validator never grants execution, even when synthetic fixtures pass. No production adapter, real permit, runtime modification or scientific execution is implemented.
+
 #### **`PROVISIONAL ROADMAP`**
 
 | Milestone | Objective | Status |
 | --- | --- | --- |
 | 01 - Project foundation | Repository, GOGIT, FHC2 inventory and isolated Python environment | Closed - STEP 01F PASS |
-| 02 - Native engine and adapter scope | Preserve historical STEP 02A; audit native MINI-KUZAI engine and review adapter contract | STEP 02B source review; STEP 02C interface pending |
+| 02 - Native engine and adapter scope | Preserve historical STEP 02A; audit native MINI-KUZAI engine and define adapter contract | STEP 02B PASS; STEP 02C-02 contract and fixture qualification |
 | 03 - Runtime qualification | Separately approved read-only check of existing MINI-KUZAI venv, CUDA/BF16, resources and storage | Planned |
 | 04 - Adapter qualification | Synthetic fixtures for authorization, entry-point gating, admission, telemetry and artifact identity | Planned |
 | 05 - Ecosystem integration | Isolated read-only KUZAI-AGENTS / KUZAI-MONITOR telemetry | Planned |
@@ -85,7 +89,7 @@ MINI-KUZAI remains the scientific project, and KUZAI-TRAIN its proposed technica
 
 #### **`GOGIT TECHNICAL REPORTING`**
 
-[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. STEP 01E and the [STEP 01F final audit](reports/assistant-results/history/KUZAI-TRAIN-01F-FINAL-AUDIT-001.txt) are accepted: historical evidence, hosted CPU CI and the dedicated FHC2 environment were verified with 40 tests. STEP 01 is closed. STEP 02A is immutable history; STEP 02B introduces a distinct metadata-only source review and fixture-based GOGIT contract. No training has started.
+[STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. STEP 01E and the [STEP 01F final audit](reports/assistant-results/history/KUZAI-TRAIN-01F-FINAL-AUDIT-001.txt) are accepted: historical evidence, hosted CPU CI and the dedicated FHC2 environment were verified with 40 tests. STEP 01 is closed. STEP 02A is immutable history; STEP 02B introduces a distinct metadata-only source review; STEP 02C-02 defines the synthetic adapter contract and guard fixtures. No training has started.
 
 #### **`EXECUTION AND SAFETY POLICY`**
 

@@ -90,4 +90,10 @@ The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --mini-kuzai-audi
 
 The distinct `KUZAI-TRAIN-02B-MINI-KUZAI-ENGINE-AUDIT-001` report must be accepted only after successful hosted run, job, exact source and canonical GOGIT SHA-256 verification. Report-only publication preserves prior immutable history and uses a verified backup of latest. The next action is `REVIEW_MINI_KUZAI_ADAPTER_CONTRACT`; it does not authorize implementation, local runtime changes or a scientific run.
 
+#### **`STEP 02C-02 / MINI-KUZAI ADAPTER CONTRACT`**
+
+The current CPU workflow runs `python3.12 -B tools/gogit_ci.py --adapter-contract` on GitHub-hosted CPU. It verifies STEP 02B immutable evidence and original source hashes, then runs the full regression and synthetic contract fixture suite. The [contract](steps/STEP-02C-02-MINI-KUZAI-ADAPTER-CONTRACT.md) defines a metadata-only reference validator, not a production launcher. The fixture scopes, permit, receipt, budget, resource evidence and checkpoint digest are invented and cannot authorize execution. Every review response denies execution authority.
+
+Publish distinct `KUZAI-TRAIN-02C-02-ADAPTER-CONTRACT-001` only after successful hosted run, job, exact source and canonical GOGIT SHA-256 verification. Report-only publication preserves prior immutable history and uses a verified latest backup. `REVIEW_READONLY_FHC2_RUNTIME_INVENTORY` requires separate approval before local probes; no Mini-Kuzai writes, trainer invocation, real permit, data/checkpoint/BLIND access, package installation, training, service restart or V87 start.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
