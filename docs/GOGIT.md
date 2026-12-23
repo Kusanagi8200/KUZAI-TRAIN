@@ -120,4 +120,21 @@ Hosted CPU CI validates the externally reviewed KUZAI-AGENTS PR #82 successful C
 
 [Grouped receipt qualification](steps/STEP-05C-01-GROUP-SYNC-RECEIPT.md) preserves version 1 history and adds optional version 2 KUZAI-AGENTS source and verified backup metadata. Hosted CPU tests use two isolated bare remotes, never FHC2. A real grouped receipt requires explicit host-side sync and publication. Deployment remains separately reviewed.
 
+#### **`STEP 05J / INTEGRATION QUALIFICATION`**
+
+Hosted CPU CI validates bounded operator-reported FHC2 integration evidence.
+The automatic factual consultation failed three times. Explicit named tool
+selection followed by a tool-disabled second turn passed three SSE trials
+and three deployed AgentEngine trials. Monitor matched three batches,
+six requests and three accepted tool events.
+
+Upstream KUZAI-AGENTS commit:
+`619aeb149f08d7fa1f05d6a2b120d981909d9f6c`.
+
+Upstream CPU CI run: 51368538002 (success, 190 local CPU tests reported).
+
+The consulted GPU capacity is historical, not live telemetry.
+CI does not contact FHC2 or repeat inference. Historical service restart
+is distinct from CI execution. No training or V87 authority is granted.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
