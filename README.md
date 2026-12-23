@@ -19,7 +19,7 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Project foundation | STEP 01 closed; historical STEP 02A PASS (45/45 hosted CPU tests) |
 | Project scope | Corrected to MINI-KUZAI training support only; third-party baseline selection superseded |
 | Native engine | V62 trainer / V60 model; V81 historical continuation, source audit in STEP 02B |
-| Runtime and hardware qualification | Historical FHC2 inventory and dedicated Python venv verified; live native ML/CUDA runtime not requalified |
+| Runtime and hardware qualification | STEP 03 operator-reported FHC2 Python/PyTorch/CUDA/BF16 synthetic qualification; no training |
 | Adapter and execution control | STEP 02C-02 metadata-only contract and synthetic reference validator; production adapter not implemented |
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
@@ -58,7 +58,7 @@ FHC2 remains the local target. No ML dependency installation, model change, runt
 | GPU | NVIDIA GeForce RTX 5060 Laptop GPU (PCI 0x2D1910DE) |
 | VRAM | 8,151 MiB total; 1,667 MiB free at STEP 01C (historical snapshot) |
 | Python | Dedicated .venv, Python 3.12.3, pip 24.0 |
-| PyTorch / CUDA runtime | PyTorch absent from .venv at closure; runtime not qualified |
+| PyTorch / CUDA runtime | Historical dedicated environment separate; STEP 03 existing MINI-KUZAI environment: PyTorch 2.13.0+cu130, native sm_120, synthetic CUDA/BF16 PASS (operator reports) |
 
 #### **`STEP 02A - HISTORICAL STUDY`**
 
@@ -113,5 +113,9 @@ MINI-KUZAI remains the scientific project, and KUZAI-TRAIN its proposed technica
 #### **`NETWORK DOCUMENTATION`**
 
 The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine network repositories without modifying scientific histories or releasing a training authorization.
+
+#### **`STEP 03 - FHC2 RUNTIME QUALIFICATION`**
+
+[Runtime qualification and limits](docs/steps/STEP-03-FHC2-RUNTIME-QUALIFICATION.md). Operator-reported sync, inventory, native PyTorch and synthetic CUDA/BF16 checks passed. CI validates the evidence, not the live host. No model or checkpoint loaded; no training or V87 started. Next: review resource admission and telemetry design.
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
