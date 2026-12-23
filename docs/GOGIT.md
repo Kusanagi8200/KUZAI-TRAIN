@@ -104,4 +104,8 @@ GitHub-hosted CPU CI validates the bounded operator-reported STEP 03A-03D observ
 
 GitHub-hosted CPU CI verifies the historical STEP 03 report and its original inputs, and runs all technical regression fixtures plus strict synthetic resource and telemetry reviews. The reference contract does not acquire a lock, allocate a GPU, collect live telemetry, dispatch a stop, load a model, authorize training or change a service. Publish after successful hosted run and canonical report digest verification. Next review the read-only ecosystem integration; live execution remains prohibited.
 
+#### **`STEP 04B / LOCAL SYNC RECEIPT PUBLICATION`**
+
+The [sync receipt contract](steps/STEP-04B-SYNC-RECEIPTS.md) adds an explicitly authorized FHC2 publisher under `reports/sync/`, separate from immutable technical reports. GitHub Actions CPU qualifies it on a temporary bare Git remote, verifies accepted STEP 04 source hashes and regression fixtures; it performs no real FHC2 synchronization or publication. Both latest pairs remain separate. The reader must distinguish prepublication synchronization from the new receipt commit. No training or V87 authorized.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

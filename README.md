@@ -122,4 +122,8 @@ The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine net
 
 [Resource and telemetry design](docs/steps/STEP-04-RESOURCE-TELEMETRY-CONTRACT.md) adds fail-closed synthetic capacity, lock-state, contention and bounded progress review. The lock and GPU reservation are design only, no live telemetry or execution. Next: review the read-only ecosystem integration.
 
+#### **`STEP 04B - SYNCHRONIZATION RECEIPTS`**
+
+[Local sync receipt workflow](docs/steps/STEP-04B-SYNC-RECEIPTS.md) qualifies separate immutable receipts under `reports/sync/`. Hosted CPU tests use an isolated fixture remote. Actual receipt publication requires explicit operator action on FHC2; no model, training or service operation is involved.
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
