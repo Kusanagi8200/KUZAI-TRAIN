@@ -1,44 +1,24 @@
 #### **`KUZAI-TRAIN`**
 
-<!-- KUZAI-EXTENSA-OPERATIONAL-START -->
-## Operational inference architecture - 2026-12-25
-
-The KUZ NETWORK uses Extensa v0.8.2 with Qwen4-35B-A3B
-(NVFP4 MoE), DFlash2 speculative decoding and INT8 KV cache
-as its primary local inference backend.
-
-- Production context capacity: 16,384 tokens.
-- Experimental context qualification: up to 131,072 tokens.
-- Local OpenAI-compatible API: 127.0.0.1:8087.
-- Dedicated systemd service: kuz-tensa.service.
-- Hardware: Intel Core i9-13900H, 32 GB RAM,
-  NVIDIA RTX 5060 Laptop GPU with 8 GB VRAM.
-- Previous llama.cpp inference service: stopped and disabled.
-- No automatic fallback.
-- REST, SSE, tool calling and controlled shutdown qualified.
-
-The 128K experimental context is not enabled in production.
-Historical llama.cpp documentation remains historical evidence.
-
-The inference integration is provided through the agent infrastructure.
-No training operation has been started by this migration.
-<!-- KUZAI-EXTENSA-OPERATIONAL-END -->
-
-
-<!-- KUZAI-INFERENCE-ARCHITECTURE -->
-**Shared inference architecture:** [Extensa / Qwen4 integration decision](INFERENCE-ARCHITECTURE.md).
-
-
 [![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZAI-TRAIN)&#8202;![KUZAI-TRAIN](https://img.shields.io/badge/KUZAI--TRAIN-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![LLM TRAINING](https://img.shields.io/badge/LLM%20TRAINING-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-INTEGRATION%20QUALIFIED-555555?style=flat-square)
 
 
-##### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
+
+---
+
+#### **`BUILD LOCAL. KEEP CONTROL. OWN THE STACK.`**
+
+
+---
 
 #### **`PROJECT OVERVIEW`**
 
 KUZAI-TRAIN is the technical training support layer for [MINI-KUZAI](https://github.com/Kusanagi8200/Mini-Kuzai), the independent from-scratch LLM research project within THE KUZ NETWORK. Its purpose is to qualify the existing training environment, control future authorized run entry points, manage resource admission and observe the native trainer, without changing its scientific engine.
 
 MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, datasets, scientific protocols, authorization, checkpoint semantics and results. KUZAI-TRAIN does not select or download third-party pretrained models or implement an alternative scientific training pipeline.
+
+
+---
 
 #### **`CURRENT STATUS - 2026-12-23`**
 
@@ -55,6 +35,9 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 | Training execution | No training authorized or launched by KUZAI-TRAIN |
 | Scientific results | MINI-KUZAI remains authoritative; none claimed for KUZAI-TRAIN |
 
+
+---
+
 #### **`PROJECT OBJECTIVES`**
 
 - Preserve and support the native MINI-KUZAI engine, without modifying frozen scientific inputs or code.
@@ -63,6 +46,9 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 - Verify artifact identity, backup/recovery boundaries, resource budgets and stop/review conditions.
 - Provide bounded read-only progress, resource telemetry and GOGIT reports.
 - Route technical fixture tests to GitHub-hosted CPU CI; never run scientific computations as an implicit local fallback.
+
+
+---
 
 #### **`PROVISIONAL TECHNICAL ARCHITECTURE`**
 
@@ -79,6 +65,9 @@ MINI-KUZAI retains exclusive ownership of the model architecture, tokenizer, dat
 
 FHC2 remains the local target. No ML dependency installation, model change, runtime transition, service allocation or execution is approved by this document.
 
+
+---
+
 #### **`FHC2 - VERIFIED TECHNICAL BASELINE`**
 
 | Resource | Validated baseline |
@@ -91,17 +80,29 @@ FHC2 remains the local target. No ML dependency installation, model change, runt
 | Python | Dedicated .venv, Python 3.12.3, pip 24.0 |
 | PyTorch / CUDA runtime | Historical dedicated environment separate; STEP 03 existing MINI-KUZAI environment: PyTorch 2.13.0+cu130, native sm_120, synthetic CUDA/BF16 PASS (operator reports) |
 
+
+---
+
 #### **`STEP 02A - HISTORICAL STUDY`**
 
 The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILITY.md) and [immutable STEP 02A GOGIT report](reports/assistant-results/history/KUZAI-TRAIN-02A-TRAINING-STRATEGY-STUDY-001.txt) remain preserved historical evidence (45/45 hosted CPU tests). Generic memory arithmetic is not runtime qualification. The previously proposed third-party model selection has been superseded by the corrected scope. The historical report's next-action field is preserved, not reinterpreted as current authorization.
+
+
+---
 
 #### **`STEP 02B - MINI-KUZAI ENGINE AUDIT`**
 
 [Source audit and revised integration boundary](docs/steps/STEP-02B-MINI-KUZAI-ENGINE-AUDIT.md) and [pinned metadata evidence](docs/steps/STEP-02B-MINI-KUZAI-SOURCE-EVIDENCE.json). The native V62 trainer operates the V60 model (1,184,512 parameters, vocabulary 1,024, context 2,048), and V81 historically resumed and closed its bounded training window. V86 verified controlled preparation parity on hosted CPU, not training. The audit reads source and public aggregates only, with no scientific execution or local runtime claim.
 
+
+---
+
 #### **`STEP 02C-02 - ADAPTER CONTRACT`**
 
 [Metadata-only interface and synthetic qualification](docs/steps/STEP-02C-02-MINI-KUZAI-ADAPTER-CONTRACT.md) define exact request, authorization-reference, receipt, resource and checkpoint identity boundaries. The reference validator never grants execution, even when synthetic fixtures pass. No production adapter, real permit, runtime modification or scientific execution is implemented.
+
+
+---
 
 #### **`PROVISIONAL ROADMAP`**
 
@@ -114,13 +115,22 @@ The [generic feasibility study](docs/steps/STEP-02A-TRAINING-STRATEGY-FEASIBILIT
 | 05 - Ecosystem integration | Historical consultation and live training supervision | STEP 05J PASS; STEP 05K installation closed with reservations |
 | 06 - Authorized execution | Only under a new explicit MINI-KUZAI scientific protocol and authorization | Not authorized |
 
+
+---
+
 #### **`RELATION TO MINI-KUZAI`**
 
 MINI-KUZAI remains the scientific project, and KUZAI-TRAIN its proposed technical support layer. The native trainer is not moved, copied, replaced or launched during the audit. KUZAI-TRAIN does not inherit or renew a historical training authorization, access frozen datasets or checkpoints, modify model parameters or trigger publication. No V87 start is authorized. All scientific decisions and results remain under MINI-KUZAI.
 
+
+---
+
 #### **`GOGIT TECHNICAL REPORTING`**
 
 [STEP 01A - GOGIT documentation](docs/GOGIT.md) defines the technical report format, immutable history, SHA-256 integrity and explicit publication gates. STEP 01E and the [STEP 01F final audit](reports/assistant-results/history/KUZAI-TRAIN-01F-FINAL-AUDIT-001.txt) are accepted: historical evidence, hosted CPU CI and the dedicated FHC2 environment were verified with 40 tests. STEP 01 is closed. STEP 02A is immutable history; STEP 02B introduces a distinct metadata-only source review; STEP 02C-02 defines the synthetic adapter contract and guard fixtures. No training has started.
+
+
+---
 
 #### **`EXECUTION AND SAFETY POLICY`**
 
@@ -131,6 +141,9 @@ MINI-KUZAI remains the scientific project, and KUZAI-TRAIN its proposed technica
 - Verify backups and artifact integrity before modifying controlled assets.
 - Stop on failed mandatory checks; disclose limitations and distinguish planned work from verified results.
 - Keep secrets, private data and unapproved artifacts out of the public repository.
+
+
+---
 
 #### **`RELATED PROJECTS`**
 
@@ -145,29 +158,50 @@ MINI-KUZAI remains the scientific project, and KUZAI-TRAIN its proposed technica
 
 The [MAJ-THEKUZNETWORK procedure](MAJ-THEKUZNETWORK.md) coordinates the nine network repositories without modifying scientific histories or releasing a training authorization.
 
+
+---
+
 #### **`STEP 03 - FHC2 RUNTIME QUALIFICATION`**
 
 [Runtime qualification and limits](docs/steps/STEP-03-FHC2-RUNTIME-QUALIFICATION.md). Operator-reported sync, inventory, native PyTorch and synthetic CUDA/BF16 checks passed. CI validates the evidence, not the live host. No model or checkpoint loaded; no training or V87 started. Next: review resource admission and telemetry design.
+
+
+---
 
 #### **`STEP 04 - RESOURCE AND TELEMETRY CONTRACT`**
 
 [Resource and telemetry design](docs/steps/STEP-04-RESOURCE-TELEMETRY-CONTRACT.md) adds fail-closed synthetic capacity, lock-state, contention and bounded progress review. The lock and GPU reservation are design only, no live telemetry or execution. Next: review the read-only ecosystem integration.
 
+
+---
+
 #### **`STEP 04B - SYNCHRONIZATION RECEIPTS`**
 
 [Local sync receipt workflow](docs/steps/STEP-04B-SYNC-RECEIPTS.md) qualifies separate immutable receipts under `reports/sync/`. Hosted CPU tests use an isolated fixture remote. Actual receipt publication requires explicit operator action on FHC2; no model, training or service operation is involved.
+
+
+---
 
 #### **`STEP 05A - READ-ONLY ECOSYSTEM PROJECTION`**
 
 [Source audit and historical projection](docs/steps/STEP-05A-ECOSYSTEM-PROJECTION.md) provides bounded public technical evidence with live training and resource states explicitly unknown. Producer-side qualification only; KUZAI-AGENTS and KUZAI-MONITOR consumer binding is not deployed.
 
+
+---
+
 #### **`STEP 05B - READ-ONLY AGENTS BINDING`**
 
 [Qualified agent binding evidence](docs/steps/STEP-05B-AGENTS-BINDING.md) records KUZAI-AGENTS PR #82, 182/182 hosted CPU tests and the historical consultation monitor boundary. Runtime binding and deployment remain separate.
 
+
+---
+
 #### **`STEP 05C-01 - GROUPED SYNCHRONIZATION`**
 
 [Grouped synchronization receipts](docs/steps/STEP-05C-01-GROUP-SYNC-RECEIPT.md) bind both KUZAI-TRAIN and KUZAI-AGENTS clean synchronized source commits in a separate GOGIT receipt. CPU qualification only; live synchronization and controlled deployment are separate.
+
+
+---
 
 #### **`STEP 05J - ECOSYSTEM INTEGRATION QUALIFICATION`**
 
@@ -183,6 +217,9 @@ isolated KUZ-MINI profile and KUZAI-MONITOR.
 - Initial automatic consultation failures remain documented.
 
 [Final GOGIT qualification](reports/assistant-results/history/KUZAI-TRAIN-05J-INTEGRATION-QUALIFICATION-001.txt).
+
+
+---
 
 #### **`STEP 05K - LIVE TRAINING SUPERVISION`**
 
@@ -213,8 +250,14 @@ Historical qualification data must not be presented as live training
 state. STEP 06 remains gated. No training, BLIND access or V87 start
 is authorized.
 
+
+---
+
 #### **`LOCAL REPOSITORY SYNCHRONIZATION - FHC2`**
 
 The operator command `majkuznetwork` (`/usr/local/bin/majkuznetwork`) synchronizes ten configured local Git checkouts using fast-forward-only pulls, skipping dirty worktrees and verifying remote heads. Timestamped private backups are checked with SHA-256 before updates. It does not push, deploy to the VPS, restart services or authorize training. On 2026-12-23 its process umask was corrected to `022` to preserve web-file readability; backup directories remain private (0700). Syntax and backup integrity passed; web-file permissions during a subsequent changed-file pull remain to be verified. This Bash command is distinct from the documentary [MAJ-THEKUZNETWORK](MAJ-THEKUZNETWORK.md) procedure and from GOGIT-LITE report publication.
+
+
+---
 
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
