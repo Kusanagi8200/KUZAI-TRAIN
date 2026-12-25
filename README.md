@@ -1,5 +1,9 @@
 #### **`KUZAI-TRAIN`**
 
+<!-- KUZAI-INFERENCE-ARCHITECTURE -->
+**Shared inference architecture:** [Extensa / Qwen4 integration decision](INFERENCE-ARCHITECTURE.md).
+
+
 [![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KUZAI-TRAIN)&#8202;![KUZAI-TRAIN](https://img.shields.io/badge/KUZAI--TRAIN-FFFFFF?style=flat-square)&#8202;![LOCAL AI](https://img.shields.io/badge/LOCAL%20AI-555555?style=flat-square)&#8202;![LLM TRAINING](https://img.shields.io/badge/LLM%20TRAINING-555555?style=flat-square)&#8202;![RESEARCH](https://img.shields.io/badge/RESEARCH-555555?style=flat-square)&#8202;![STATUS](https://img.shields.io/badge/STATUS-INTEGRATION%20QUALIFIED-555555?style=flat-square)
 
 
