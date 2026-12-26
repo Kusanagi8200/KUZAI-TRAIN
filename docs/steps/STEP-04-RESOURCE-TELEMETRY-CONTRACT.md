@@ -28,4 +28,6 @@ The synthetic projection validates exact schemas, ordered sequence, monotonic co
 
 Technical fixtures run on GitHub Actions CPU. No live telemetry, trainer invocation, GPU workload or production deployment. Review an isolated read-only integration with KUZAI-AGENTS and KUZAI-MONITOR next; inspect their existing schemas before proposing changes. Any live collector, service configuration, lock implementation, scientific authorization or execution requires separate approval. V87 remains prohibited.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

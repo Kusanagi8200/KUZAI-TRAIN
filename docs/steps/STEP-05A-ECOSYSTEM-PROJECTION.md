@@ -23,4 +23,6 @@ Use a new opt-in read-only KUZ-MINI tool, proposed name get_kuzai_train_status, 
 
 No files, timers, PHP or services of KUZAI-AGENTS or KUZAI-MONITOR were modified. No V87 start. STEP 05A qualifies the producer-side projection only; actual consumer binding and deployment remain separate.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

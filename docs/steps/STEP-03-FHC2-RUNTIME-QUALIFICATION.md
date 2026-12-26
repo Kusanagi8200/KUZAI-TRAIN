@@ -17,4 +17,6 @@ GPU capacity 8,151 MiB; free VRAM before and after the probe 1,667 MiB; used aft
 
 The 16 x 16 synthetic BF16 matrix product verified the existing runtime, not the native MINI-KUZAI training engine or its full-memory requirements. No training, corpus, BLIND, checkpoint, model loading, permit creation, service restart or V87 start. The check used MINI-KUZAI's existing Python environment; no installation or duplicate ML environment needed. No GPU probe is repeated by CI. Future resource admission must use fresh evidence, concurrency limits, atomic locking and independent scientific authorization. Review resource admission and telemetry design next; no production launch or scientific run is authorized.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

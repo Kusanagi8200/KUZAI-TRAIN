@@ -50,4 +50,6 @@ These are incomplete static estimates, not measured peaks or universal lower bou
 
 GitHub-hosted CPU, standard-library calculations, no dependency install, model or dataset download, GPU allocation, training, BLIND access or service restart. The GOGIT report binds historical evidence and study source by SHA-256. STEP 02A PASS verifies the study calculation and technical tests only, not runtime feasibility or scientific results.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

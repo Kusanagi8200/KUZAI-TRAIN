@@ -16,4 +16,6 @@ No raw logs, host paths, credentials, data or service state are published. The r
 
 On any failure stop, preserve the local state and inspect the error; never retry an incomplete commit/push blindly. No force push, training, GPU test, service restart or V87 start. CI exercises only isolated temporary bare Git remotes and never contacts FHC2. A live receipt is generated exclusively by explicitly authorized execution on FHC2.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

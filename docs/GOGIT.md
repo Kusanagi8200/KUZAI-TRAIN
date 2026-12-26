@@ -137,4 +137,6 @@ The consulted GPU capacity is historical, not live telemetry.
 CI does not contact FHC2 or repeat inference. Historical service restart
 is distinct from CI execution. No training or V87 authority is granted.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**

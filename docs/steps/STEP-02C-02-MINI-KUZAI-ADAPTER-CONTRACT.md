@@ -58,4 +58,6 @@ All examples are synthetic. Even a passing fixture returns execution_authorized=
 
 Before STEP 03, review the exact read-only inventory and resource/compatibility probes on FHC2. Maintain the existing MINI-KUZAI venv and service state. No model or dataset opening, trainer import, checkpoint access or training. Any subsequent implementation or live run requires its own separate operator approval. V87 remains prohibited.
 
+---
+
 ##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
