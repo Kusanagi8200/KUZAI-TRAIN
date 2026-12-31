@@ -60,4 +60,4 @@ Before STEP 03, review the exact read-only inventory and resource/compatibility 
 
 ---
 
-##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**

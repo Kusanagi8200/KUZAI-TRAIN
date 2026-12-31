@@ -82,7 +82,7 @@ class FinalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             (root / "docs").mkdir()
-            sign = "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**\n"
+            sign = "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**\n"
             readme = "#### **`KUZAI-TRAIN`**\n\n[![GITHUB](fixture)](fixture)\n\n" + sign
             (root / "README.md").write_text(readme)
             (root / "docs/GOGIT.md").write_text("#### **`GOGIT`**\n\n" + sign)

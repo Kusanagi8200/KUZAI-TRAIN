@@ -75,7 +75,7 @@ def verify_receipt(proof, receipt):
 
 
 def verify_docs(root):
-    signature = "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2026`**"
+    signature = "##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**"
     for path in ("README.md", "docs/GOGIT.md"):
         content = g.read_safe(root / path).decode("utf-8")
         require(content.rstrip().endswith(signature) and "\u2014" not in content)
